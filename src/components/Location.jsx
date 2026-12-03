@@ -1,34 +1,40 @@
 import { info } from '../data/info.js'
+import { DAYS, to12h } from '../utils/format.js'
+import { useOpenStatus } from '../hooks/useOpenStatus.js'
 
 export default function Location() {
+  const status = useOpenStatus()
+  const today = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Dhaka' })).getDay()
+
   return (
-    <section className="section location" id="location">
-      <div className="container location__inner">
-        <div className="location__info">
-          <p className="mono tag">FIND THE LAB</p>
-          <h2>Come get messy</h2>
-          <dl>
-            <dt>Address</dt>
-            <dd>{info.address}<br /><span className="muted">{info.landmark}</span></dd>
-            <dt>Phone</dt>
-            <dd><a href={info.phoneHref}>{info.phone}</a></dd>
-            <dt>Hours</dt>
-            <dd>{info.hours}</dd>
-            <dt>Seating</dt>
-            <dd>{info.seating}</dd>
-          </dl>
-          <div className="hero__cta">
-            <a href={info.mapLink} target="_blank" rel="noreferrer" className="btn btn--primary">Get Directions</a>
-            <a href={info.facebook} target="_blank" rel="noreferrer" className="btn btn--ghost">Facebook Page</a>
+    <section className="section section--alt" id="visit">
+      <div className="container visit">
+        <div className="visit__info">
+          <span className="eyebrow">Visit us</span>
+          <h2>Find the Lab</h2>
+          <p className="lead">{info.address}<br /><span className="muted">{info.landmark}</span></p>
+
+          <div className="hours">
+            <div className={`status ${status.open ? 'is-open' : ''}`}><i /> {status.label}</div>
+            <table>
+              <tbody>
+                {info.hours.map((h) => (
+                  <tr key={h.day} className={h.day === today ? 'is-today' : ''}>
+                    <td>{DAYS[h.day]}</td>
+                    <td>{to12h(h.open)} – {to12h(h.close)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="btn-row">
+            <a href={info.mapLink} target="_blank" rel="noreferrer" className="btn btn--dark">Get directions</a>
+            <a href={info.phoneHref} className="btn btn--outline">Call us</a>
           </div>
         </div>
-        <div className="map">
-          <iframe
-            title="Burger Lab location"
-            src={info.mapEmbed}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
+        <div className="visit__map">
+          <iframe title="Burger Lab on Google Maps" src={info.mapEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
         </div>
       </div>
     </section>

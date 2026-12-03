@@ -1,34 +1,33 @@
+import { Link } from '../router.jsx'
+import { info } from '../data/info.js'
+import Img from './Img.jsx'
+
 const layers = [
-  { n: '01', t: 'Two chicken breast fillets', d: 'Large, perfectly grilled.' },
-  { n: '02', t: 'BBQ sauce bath', d: 'Fully dunked. No half measures.' },
-  { n: '03', t: 'House volcano sauce', d: 'Our secret heat formula.' },
-  { n: '04', t: 'Boatloads of cheese sauce', d: 'Then wrapped tight in foil.' },
+  'Two grilled chicken breast fillets',
+  'Dunked in BBQ sauce',
+  'House volcano sauce',
+  'A flood of cheese sauce',
 ]
 
 export default function Signature() {
   return (
-    <section className="section signature" id="signature">
-      <div className="container signature__inner">
-        <div>
-          <p className="mono tag">SPECIMEN A · PEOPLE'S CHAMP</p>
-          <h2>The Steak Inside</h2>
-          <p className="muted">
-            The burger that made the lab famous. Fair warning: it will drip
-            continuously from the first bite till the last — if you make it that far.
-          </p>
-          <a href="#menu" className="btn btn--primary">Order the Champ</a>
+    <section className="section">
+      <div className="container split">
+        <div className="split__media">
+          <Img src={info.storyImage} alt="Steak Inside burger" />
         </div>
-        <ol className="formula">
-          {layers.map((l) => (
-            <li key={l.n}>
-              <span className="formula__n mono">{l.n}</span>
-              <div>
-                <strong>{l.t}</strong>
-                <p>{l.d}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <div className="split__text">
+          <span className="eyebrow">The signature</span>
+          <h2>Steak Inside</h2>
+          <p className="lead">
+            The burger that put us on the map. Fair warning: it drips from the first
+            bite to the last. Grab extra napkins.
+          </p>
+          <ul className="checklist">
+            {layers.map((l) => <li key={l}>{l}</li>)}
+          </ul>
+          <Link to="/menu" className="btn btn--dark">Order Steak Inside</Link>
+        </div>
       </div>
     </section>
   )

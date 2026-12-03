@@ -1,0 +1,168 @@
+import { useEffect, useState } from 'react'
+import { Link } from '../router.jsx'
+import { useCart } from '../context/CartContext.jsx'
+import { CartLines } from '../components/CartDrawer.jsx'
+import { CheckIcon } from '../components/Icons.jsx'
+import { info } from '../data/info.js'
+import { taka } from '../utils/format.js'
+
+const PHONE_RE = /^(?:\+?88)?01[3-9]\d{8}$/
+
+function buildMessage(order) {
+  const items = order.lines
+    .map((l) => {
+      const extras = l.addons.length ? ` (+ ${l.addons.map((a) => a.name).join(', ')})` : ''
+      return `• ${l.qty} x ${l.name}${extras} — ${taka(l.unit * l.qty)}`
+    })
+    .join('\n')
+  return [
+    `New order ${order.id}`,
+    '',
+    items,
+    '',
+    `Subtotal: ${taka(order.subtotal)}`,
+    order.type === 'delivery' ? `Delivery: ${taka(order.fee)}` : 'Pickup from store',
+    `Total: ${taka(order.total)}`,
+    '',
+    `Name: ${order.name}`,
+    `Phone: ${order.phone}`,
+    order.type === 'delivery' ? `Address: ${order.address}` : null,
+    order.note ? `Note: ${order.note}` : null,
+    'Payment: Cash',
+  ]
+    .filter((x) => x !== null)
+    .join('\n')
+}
+
+export default function Checkout() {
+  const { lines, subtotal, clear } = useCart()
+  const [type, setType] = useState('delivery')
+  const [form, setForm] = useState({ name: '', phone: '', address: '', note: '' })
+  const [errors, setErrors] = useState({})
+  const [placed, setPlaced] = useState(null)
+
+  useEffect(() => {
+    document.title = 'Checkout | Burger Lab'
+  }, [])
+
+  const fee = type === 'delivery' ? info.deliveryFee : 0
+  const total = subtotal + fee
+  const update = (e) => setForm({ ...form, [e.target.name]: e.target.value })
+
+  const submit = (e) => {
+    e.preventDefault()
+    const err = {}
+    if (!form.name.trim()) err.name = 'Please enter your name'
+    if (!PHONE_RE.test(form.phone.replace(/[\s-]/g, ''))) err.phone = 'Enter a valid Bangladeshi mobile number'
+    if (type === 'delivery' && !form.address.trim()) err.address = 'Please enter your delivery address'
+    setErrors(err)
+    if (Object.keys(err).length) return
+
+    const order = {
+      id: `BL-${Date.now().toString(36).toUpperCase().slice(-6)}`,
+      lines, subtotal, fee, total, type, ...form,
+    }
+    window.open(`https://wa.me/${info.whatsapp}?text=${encodeURIComponent(buildMessage(order))}`, '_blank')
+    setPlaced(order)
+    clear()
+    window.scrollTo({ top: 0 })
+  }
+
+  if (placed) {
+    return (
+      <section className="section">
+        <div className="container narrow center-text">
+          <div className="success-icon"><CheckIcon width={32} height={32} /></div>
+          <h1 className="h2">Thanks, {placed.name.split(' ')[0]}!</h1>
+          <p className="lead">
+            Your order <strong>{placed.id}</strong> ({taka(placed.total)}) has been sent to us on WhatsApp.
+            We'll confirm shortly. If WhatsApp didn't open, please call {info.phone}.
+          </p>
+          <div className="btn-row btn-row--center">
+            <Link to="/menu" className="btn btn--primary">Order more</Link>
+            <a href={info.phoneHref} className="btn btn--outline">Call the shop</a>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  if (lines.length === 0) {
+    return (
+      <section className="section">
+        <div className="container narrow center-text">
+          <h1 className="h2">Your bag is empty</h1>
+          <p className="lead">Add something tasty from the menu first.</p>
+          <Link to="/menu" className="btn btn--primary">Browse the menu</Link>
+        </div>
+      </section>
+    )
+  }
+
+  return (
+    <section className="section section--tight">
+      <div className="container">
+        <h1 className="h2 checkout__title">Checkout</h1>
+        <div className="checkout">
+          <form className="form card" onSubmit={submit} noValidate>
+            <div className="segmented" role="radiogroup" aria-label="Order type">
+              {['delivery', 'pickup'].map((t) => (
+                <button
+                  type="button"
+                  key={t}
+                  role="radio"
+                  aria-checked={type === t}
+                  className={type === t ? 'is-active' : ''}
+                  onClick={() => setType(t)}
+                >
+                  {t === 'delivery' ? 'Delivery' : 'Pickup'}
+                </button>
+              ))}
+            </div>
+
+            <div className="field-row">
+              <div className="field">
+                <label htmlFor="name">Full name</label>
+                <input id="name" name="name" value={form.name} onChange={update} autoComplete="name" />
+                {errors.name && <span className="error">{errors.name}</span>}
+              </div>
+              <div className="field">
+                <label htmlFor="phone">Mobile number</label>
+                <input id="phone" name="phone" type="tel" placeholder="01XXXXXXXXX" value={form.phone} onChange={update} autoComplete="tel" />
+                {errors.phone && <span className="error">{errors.phone}</span>}
+              </div>
+            </div>
+
+            {type === 'delivery' ? (
+              <div className="field">
+                <label htmlFor="address">Delivery address</label>
+                <textarea id="address" name="address" rows="3" placeholder="House, road, block, area" value={form.address} onChange={update} />
+                {errors.address && <span className="error">{errors.address}</span>}
+              </div>
+            ) : (
+              <p className="notice">Pick up from: {info.address}</p>
+            )}
+
+            <div className="field">
+              <label htmlFor="note">Order note <span className="muted">(optional)</span></label>
+              <input id="note" name="note" placeholder="Less spicy, no onions…" value={form.note} onChange={update} />
+            </div>
+
+            <p className="muted small">Payment: cash on {type === 'delivery' ? 'delivery' : 'pickup'}.</p>
+            <button className="btn btn--primary btn--block btn--lg">Place order · {taka(total)}</button>
+          </form>
+
+          <aside className="summary card">
+            <h2>Order summary</h2>
+            <CartLines compact />
+            <div className="summary__totals">
+              <div className="row"><span>Subtotal</span><span>{taka(subtotal)}</span></div>
+              <div className="row"><span>{type === 'delivery' ? 'Delivery' : 'Pickup'}</span><span>{fee ? taka(fee) : 'Free'}</span></div>
+              <div className="row row--total"><span>Total</span><strong>{taka(total)}</strong></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  )
+}
