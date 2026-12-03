@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import Location from '../components/Location.jsx'
 import PageHero from '../components/PageHero.jsx'
-import { info } from '../data/info.js'
+import { info, photos } from '../data/info.js'
 import { FacebookIcon, PhoneIcon, PinIcon } from '../components/Icons.jsx'
 
 export default function Contact() {
@@ -27,7 +27,7 @@ export default function Contact() {
 
   return (
     <>
-      <PageHero eyebrow="Get in touch" title="Contact us">
+      <PageHero image={photos.pages.contact} eyebrow="Get in touch" title="Contact us">
         Questions, bulk orders or feedback — we'd love to hear from you.
       </PageHero>
 
@@ -61,7 +61,7 @@ export default function Contact() {
               <textarea id="c-msg" name="message" rows="5" value={form.message} onChange={update} />
               {errors.message && <span className="error">{errors.message}</span>}
             </div>
-            <button className="btn btn--red btn--block btn--lg">Send via WhatsApp</button>
+            <button className="btn btn--accent btn--block btn--lg">Send via WhatsApp</button>
           </form>
         </div>
       </section>

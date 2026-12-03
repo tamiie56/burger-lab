@@ -1,91 +1,108 @@
-import { useRef } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from '../router.jsx'
-import { info } from '../data/info.js'
+import { info, photos } from '../data/info.js'
 import { useOpenStatus } from '../hooks/useOpenStatus.js'
-import Img from './Img.jsx'
-import Marquee from './Marquee.jsx'
+import { useMenu } from '../hooks/useMenu.js'
+import { taka } from '../utils/format.js'
+import SplitText from './SplitText.jsx'
 import { ArrowIcon } from './Icons.jsx'
 
-// Floating ingredients: [className, top%, left%, parallax depth]
-const bits = [
-  ['bit--seed', 14, 8, 30],
-  ['bit--seed', 72, 92, 22],
-  ['bit--seed', 30, 88, 40],
-  ['bit--seed', 62, 5, 26],
-  ['bit--seed', 84, 22, 18],
-]
+const SLIDE_MS = 6500
+const slides = photos.hero
 
 export default function Hero() {
-  const ref = useRef(null)
+  const [i, setI] = useState(0)
+  const [paused, setPaused] = useState(false)
   const status = useOpenStatus()
+  const { data } = useMenu()
 
-  const onMove = (e) => {
-    const el = ref.current
-    if (!el || e.pointerType === 'touch') return
-    const r = el.getBoundingClientRect()
-    el.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3))
-    el.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5).toFixed(3))
-  }
+  useEffect(() => {
+    if (paused) return
+    const id = setTimeout(() => setI((n) => (n + 1) % slides.length), SLIDE_MS)
+    return () => clearTimeout(id)
+  }, [i, paused])
+
+  const slide = slides[i]
+  const item = data?.items.find((x) => x.id === slide.itemId)
 
   return (
-    <section className="hero" ref={ref} onPointerMove={onMove}>
-      <div className="hero__bits" aria-hidden="true">
-        {bits.map(([cls, top, left, depth], i) => (
-          <span
-            key={i}
-            className={`bit ${cls}`}
-            style={{ top: `${top}%`, left: `${left}%`, '--depth': depth, animationDelay: `${i * -1.3}s` }}
-          />
+    <section className="hero">
+      <div className="hero__slides" aria-hidden="true">
+        {slides.map((s, n) => (
+          <div key={s.src} className={`hero__slide ${n === i ? 'is-active' : ''}`}>
+            <img src={s.src} alt="" loading={n === 0 ? 'eager' : 'lazy'} fetchpriority={n === 0 ? 'high' : 'auto'} />
+          </div>
         ))}
       </div>
+      <div className="hero__shade" />
 
-      <div className="container hero__stage">
-        <p className="hero__kicker">
-          <span>Bashundhara</span><span className="dot" /><span>Dhaka</span>
-        </p>
-        <div className="hero__type">
-          <h1 className="hero__title" aria-label="Messy burgers">
-            <span className="hero__line"><span>Messy</span></span>
-            <span className="hero__line hero__line--accent"><span>Burgers</span></span>
+      <div className="container hero__inner">
+        <div className="hero__content">
+          <p className="hero__kicker">
+            <span className={`status ${status.open ? 'is-open' : ''}`}><i />{status.open ? 'Open now' : 'Closed now'}</span>
+            <span className="hero__sep" />
+            <span>Bashundhara, Dhaka</span>
+          </p>
+
+          <h1 className="hero__title">
+            <span className="hero__title-line"><SplitText text="Messy" delay={200} /></span>
+            <span className="hero__title-line hero__title-line--serif"><SplitText text="by design." delay={520} step={35} /></span>
           </h1>
-          <div className="hero__photo">
-            <span className="hero__photo-ring" aria-hidden="true" />
-            <div className="hero__photo-frame">
-              <Img src={info.heroImage} alt="A Burger Lab burger" loading="eager" fetchpriority="high" />
-            </div>
+
+          <p className="hero__copy">
+            Sauce-soaked, cheese-loaded burgers, wrapped in foil and made to drip.
+            Bashundhara's home of the Steak Inside.
+          </p>
+
+          <div className="hero__cta">
+            <Link to="/menu" className="btn btn--accent btn--lg">
+              Order online <ArrowIcon width={18} height={18} />
+            </Link>
+            <Link to="/menu" className="btn btn--glass btn--lg">View menu</Link>
           </div>
         </div>
 
-        <div className="hero__badge" aria-hidden="true">
-          <svg viewBox="0 0 200 200">
-            <defs>
-              <path id="badge-circle" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0" />
-            </defs>
-            <text>
-              <textPath href="#badge-circle">HOME OF THE STEAK INSIDE • MESSY BY DESIGN • </textPath>
-            </text>
-          </svg>
-          <span className="hero__badge-core">BL</span>
-        </div>
+        <aside
+          className="hero__now"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+        >
+          <div className="hero__now-head">
+            <span>Now serving</span>
+            <span className="hero__count">
+              {String(i + 1).padStart(2, '0')} <em>/ {String(slides.length).padStart(2, '0')}</em>
+            </span>
+          </div>
+          <div key={i} className="hero__now-body">
+            <strong>{slide.name}</strong>
+            <span>{slide.note}</span>
+          </div>
+          <div className="hero__now-foot">
+            {item ? <span className="hero__price">{taka(item.price)}</span> : <span />}
+            <Link to="/menu" className="hero__now-link" aria-label={`Order ${slide.name}`}>
+              Order <ArrowIcon width={16} height={16} />
+            </Link>
+          </div>
+          <div className="hero__bars">
+            {slides.map((s, n) => (
+              <button
+                key={s.src}
+                className={`hero__bar ${n === i ? 'is-active' : ''} ${n < i ? 'is-done' : ''}`}
+                onClick={() => setI(n)}
+                aria-label={`Show ${s.name}`}
+              >
+                <span style={{ animationDuration: `${SLIDE_MS}ms`, animationPlayState: paused ? 'paused' : 'running' }} />
+              </button>
+            ))}
+          </div>
+        </aside>
       </div>
 
-      <div className="container hero__bottom">
-        <p className="hero__copy">
-          Sauce-soaked, cheese-loaded and wrapped in foil. Bashundhara's favourite messy burgers.
-        </p>
-        <div className="hero__cta">
-          <Link to="/menu" className="btn btn--yellow btn--lg">
-            Order now <ArrowIcon width={18} height={18} />
-          </Link>
-          <a href={info.phoneHref} className="btn btn--ghost-light btn--lg">Call {info.phone}</a>
-        </div>
-        <p className={`hero__status status ${status.open ? 'is-open' : ''}`}><i />{status.label}</p>
-      </div>
+      <a href="#intro" className="hero__scroll" aria-label="Scroll down">
+        <span />
+      </a>
 
-      <Marquee
-        items={['Steak Inside', 'Radiation Hybrid', 'Big Bang', 'Cheese Mania', 'Spicy Flame On', 'Lab Fries']}
-        variant="dark"
-      />
+      <a href={info.phoneHref} className="hero__call">Call {info.phone}</a>
     </section>
   )
 }

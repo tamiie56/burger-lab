@@ -1,10 +1,11 @@
 import { Link } from '../router.jsx'
 import PageHero from '../components/PageHero.jsx'
+import { photos } from '../data/info.js'
 
 export default function NotFound() {
   return (
     <>
-    <PageHero small eyebrow="Error 404" title="Page not found" />
+    <PageHero small image={photos.pages.checkout} eyebrow="Error 404" title="Page not found" />
     <section className="section">
       <div className="container narrow center-text">
         <h2 className="h2">This page got eaten.</h2>

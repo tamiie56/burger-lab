@@ -4,7 +4,7 @@ import { useCart } from '../context/CartContext.jsx'
 import { CartLines } from '../components/CartDrawer.jsx'
 import { CheckIcon } from '../components/Icons.jsx'
 import PageHero from '../components/PageHero.jsx'
-import { info } from '../data/info.js'
+import { info, photos } from '../data/info.js'
 import { taka } from '../utils/format.js'
 
 const PHONE_RE = /^(?:\+?88)?01[3-9]\d{8}$/
@@ -72,7 +72,7 @@ export default function Checkout() {
   if (placed) {
     return (
       <>
-      <PageHero small eyebrow="Order sent" title="Thank you" />
+      <PageHero small image={photos.pages.checkout} eyebrow="Order sent" title="Thank you" />
       <section className="section">
         <div className="container narrow center-text">
           <div className="success-icon"><CheckIcon width={32} height={32} /></div>
@@ -94,7 +94,7 @@ export default function Checkout() {
   if (lines.length === 0) {
     return (
       <>
-      <PageHero small eyebrow="Checkout" title="Your bag" />
+      <PageHero small image={photos.pages.checkout} eyebrow="Checkout" title="Your bag" />
       <section className="section">
         <div className="container narrow center-text">
           <h2 className="h2">Your bag is empty</h2>
@@ -108,7 +108,7 @@ export default function Checkout() {
 
   return (
     <>
-    <PageHero small eyebrow="Almost there" title="Checkout" />
+    <PageHero small image={photos.pages.checkout} eyebrow="Almost there" title="Checkout" />
     <section className="section">
       <div className="container">
         <div className="checkout">
@@ -157,7 +157,7 @@ export default function Checkout() {
             </div>
 
             <p className="muted small">Payment: cash on {type === 'delivery' ? 'delivery' : 'pickup'}.</p>
-            <button className="btn btn--primary btn--block btn--lg">Place order · {taka(total)}</button>
+            <button className="btn btn--accent btn--block btn--lg">Place order · {taka(total)}</button>
           </form>
 
           <aside className="summary card">

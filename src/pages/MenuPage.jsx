@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import MenuCard from '../components/MenuCard.jsx'
 import ItemModal from '../components/ItemModal.jsx'
 import PageHero from '../components/PageHero.jsx'
+import { photos } from '../data/info.js'
 import { SearchIcon } from '../components/Icons.jsx'
 import { useMenu } from '../hooks/useMenu.js'
 
@@ -53,7 +54,7 @@ export default function MenuPage() {
 
   return (
     <>
-      <PageHero eyebrow="Order online" title="The Menu">
+      <PageHero image={photos.pages.menu} eyebrow="Order online" title="The Menu">
         Pick your burger, add extras and send your order straight to the kitchen.
       </PageHero>
 

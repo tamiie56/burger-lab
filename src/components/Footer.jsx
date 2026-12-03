@@ -1,5 +1,5 @@
 import { Link } from '../router.jsx'
-import { info } from '../data/info.js'
+import { info, photos } from '../data/info.js'
 import { DAYS, to12h } from '../utils/format.js'
 import { useOpenStatus } from '../hooks/useOpenStatus.js'
 import { FacebookIcon } from './Icons.jsx'
@@ -10,9 +10,12 @@ export default function Footer() {
 
   return (
     <footer className="footer">
-      <div className="container footer__cta">
-        <h2>Hungry yet?</h2>
-        <Link to="/menu" className="btn btn--yellow btn--lg">Start your order</Link>
+      <div className="footer__cta">
+        <div className="footer__cta-bg" aria-hidden="true"><img src={photos.footer} alt="" loading="lazy" /></div>
+        <div className="container footer__cta-inner">
+          <h2>Hungry <em>yet?</em></h2>
+          <Link to="/menu" className="btn btn--accent btn--lg">Start your order</Link>
+        </div>
       </div>
 
       <div className="container footer__grid">
@@ -49,7 +52,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="footer__wordmark" aria-hidden="true">BURGER LAB</div>
+      <div className="footer__wordmark" aria-hidden="true">Burger Lab</div>
 
       <div className="container footer__bottom">
         <span>© {new Date().getFullYear()} Burger Lab, Bashundhara</span>

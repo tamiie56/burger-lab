@@ -31,7 +31,7 @@ export default function Location() {
           </div>
 
           <div className="btn-row">
-            <a href={info.mapLink} target="_blank" rel="noreferrer" className="btn btn--red">Get directions</a>
+            <a href={info.mapLink} target="_blank" rel="noreferrer" className="btn btn--accent">Get directions</a>
             <a href={info.phoneHref} className="btn btn--outline">Call us</a>
           </div>
         </Reveal>
