@@ -25,10 +25,13 @@ export const info = {
     { day: 6, open: '12:00', close: '23:00' },
   ],
   deliveryFee: 60, // TODO
+  // Photos (Unsplash placeholders) — replace with real Burger Lab photos, e.g. '/images/hero.jpg'
   heroImage:
-    'https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=1800&q=75',
-  storyImage:
-    'https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=1200&q=75',
+    'https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=1000&q=80',
+  signatureImage:
+    'https://images.unsplash.com/photo-1777634659945-fae3d53ea1dd?auto=format&fit=crop&w=1000&q=80',
+  aboutImage:
+    'https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=1000&q=80',
 }
 
 export const press = [

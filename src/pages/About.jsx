@@ -4,7 +4,7 @@ import { info } from '../data/info.js'
 import PageHero from '../components/PageHero.jsx'
 import Press from '../components/Press.jsx'
 import Reveal from '../components/Reveal.jsx'
-import BurgerArt from '../components/BurgerArt.jsx'
+import Img from '../components/Img.jsx'
 
 const values = [
   ['Sauce is the point', 'We call them messy burgers for a reason. Generous sauce is the recipe, not an accident.'],
@@ -45,7 +45,9 @@ export default function About() {
             </div>
           </Reveal>
           <Reveal className="about__art" delay={120}>
-            <BurgerArt mode="drop" />
+            <div className="about__photo">
+              <Img src={info.aboutImage} alt="Burger and fries at Burger Lab" />
+            </div>
           </Reveal>
         </div>
       </section>

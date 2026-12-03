@@ -2,19 +2,17 @@ import { useRef } from 'react'
 import { Link } from '../router.jsx'
 import { info } from '../data/info.js'
 import { useOpenStatus } from '../hooks/useOpenStatus.js'
-import BurgerArt from './BurgerArt.jsx'
+import Img from './Img.jsx'
 import Marquee from './Marquee.jsx'
-import { ArrowIcon, ChiliIcon } from './Icons.jsx'
+import { ArrowIcon } from './Icons.jsx'
 
 // Floating ingredients: [className, top%, left%, parallax depth]
 const bits = [
   ['bit--seed', 14, 8, 30],
   ['bit--seed', 72, 92, 22],
   ['bit--seed', 30, 88, 40],
-  ['bit--cheese', 64, 6, 26],
-  ['bit--tomato', 18, 78, 34],
-  ['bit--chili', 80, 20, 18],
-  ['bit--leaf', 40, 3, 20],
+  ['bit--seed', 62, 5, 26],
+  ['bit--seed', 84, 22, 18],
 ]
 
 export default function Hero() {
@@ -37,9 +35,7 @@ export default function Hero() {
             key={i}
             className={`bit ${cls}`}
             style={{ top: `${top}%`, left: `${left}%`, '--depth': depth, animationDelay: `${i * -1.3}s` }}
-          >
-            {cls === 'bit--chili' && <ChiliIcon width={38} height={38} />}
-          </span>
+          />
         ))}
       </div>
 
@@ -52,8 +48,11 @@ export default function Hero() {
             <span className="hero__line"><span>Messy</span></span>
             <span className="hero__line hero__line--accent"><span>Burgers</span></span>
           </h1>
-          <div className="hero__burger">
-            <BurgerArt mode="drop" />
+          <div className="hero__photo">
+            <span className="hero__photo-ring" aria-hidden="true" />
+            <div className="hero__photo-frame">
+              <Img src={info.heroImage} alt="A Burger Lab burger" loading="eager" fetchpriority="high" />
+            </div>
           </div>
         </div>
 

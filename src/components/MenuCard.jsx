@@ -17,7 +17,7 @@ export default function MenuCard({ item, onSelect, index = 0 }) {
     <article className="mcard" style={{ '--i': index }}>
       <button className="mcard__hit" onClick={() => onSelect(item)} aria-label={`View ${item.name}`} />
       <div className={`mcard__media mcard__media--${item.category}`}>
-        <Img src={item.image} alt={item.name} category={item.category} />
+        <Img src={item.image} alt={item.name} />
         {item.badge && <span className="sticker">{item.badge}</span>}
       </div>
       <div className="mcard__body">

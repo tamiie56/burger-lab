@@ -1,5 +1,6 @@
 import { Link } from '../router.jsx'
-import BurgerArt from './BurgerArt.jsx'
+import Img from './Img.jsx'
+import { info } from '../data/info.js'
 import Reveal, { useInView } from './Reveal.jsx'
 
 const layers = [
@@ -15,9 +16,12 @@ export default function Signature() {
   return (
     <section className="signature" ref={ref}>
       <div className="container signature__grid">
-        <div className="signature__art">
+        <div className={`signature__art ${inView ? 'is-in' : ''}`}>
           <span className="signature__ring" aria-hidden="true" />
-          <BurgerArt recipe="steak" mode="explode" exploded={inView} />
+          <div className="signature__photo">
+            <Img src={info.signatureImage} alt="Steak Inside chicken burger" />
+          </div>
+          <span className="signature__tag">Messy by design</span>
         </div>
 
         <div className="signature__text">

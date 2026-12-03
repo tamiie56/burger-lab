@@ -41,7 +41,7 @@ export default function ItemModal({ item, addons = [], onClose }) {
     <div className="modal" role="dialog" aria-modal="true" aria-label={item.name} onClick={onClose}>
       <div className="modal__panel" onClick={(e) => e.stopPropagation()}>
         <button className="icon-btn modal__close" onClick={onClose} aria-label="Close"><CloseIcon /></button>
-        <div className="modal__media"><Img src={item.image} alt={item.name} category={item.category} /></div>
+        <div className="modal__media"><Img src={item.image} alt={item.name} /></div>
         <div className="modal__body">
           {item.badge && <span className="eyebrow">{item.badge}</span>}
           <h2>{item.name}</h2>
