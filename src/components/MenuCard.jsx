@@ -12,20 +12,17 @@ export function Spice({ level }) {
   )
 }
 
-// layout: "row" (menu list) or "tile" (home featured grid)
-export default function MenuCard({ item, onSelect, layout = 'row' }) {
+export default function MenuCard({ item, onSelect, index = 0 }) {
   return (
-    <article className={`mcard mcard--${layout}`}>
+    <article className="mcard" style={{ '--i': index }}>
       <button className="mcard__hit" onClick={() => onSelect(item)} aria-label={`View ${item.name}`} />
-      <div className="mcard__media">
-        <Img src={item.image} alt={item.name} />
-        {item.badge && <span className="mcard__badge">{item.badge}</span>}
+      <div className={`mcard__media mcard__media--${item.category}`}>
+        <Img src={item.image} alt={item.name} category={item.category} />
+        {item.badge && <span className="sticker">{item.badge}</span>}
       </div>
       <div className="mcard__body">
-        <div className="mcard__title">
-          <h3>{item.name}</h3>
-          <Spice level={item.spicy} />
-        </div>
+        <h3>{item.name}</h3>
+        <Spice level={item.spicy} />
         <p>{item.description}</p>
         <div className="mcard__foot">
           <span className="price">{taka(item.price)}</span>

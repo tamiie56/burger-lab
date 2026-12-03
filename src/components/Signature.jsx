@@ -1,32 +1,42 @@
 import { Link } from '../router.jsx'
-import { info } from '../data/info.js'
-import Img from './Img.jsx'
+import BurgerArt from './BurgerArt.jsx'
+import Reveal, { useInView } from './Reveal.jsx'
 
 const layers = [
-  'Two grilled chicken breast fillets',
-  'Dunked in BBQ sauce',
-  'House volcano sauce',
-  'A flood of cheese sauce',
+  ['Toasted bun', 'Soft, buttered and toasted.'],
+  ['Volcano sauce', 'Our house heat.'],
+  ['Cheese sauce', 'Boatloads of it.'],
+  ['Two chicken fillets', 'Large, grilled, dunked in BBQ.'],
 ]
 
 export default function Signature() {
+  const [ref, inView] = useInView({ threshold: 0.35 })
+
   return (
-    <section className="section">
-      <div className="container split">
-        <div className="split__media">
-          <Img src={info.storyImage} alt="Steak Inside burger" />
+    <section className="signature" ref={ref}>
+      <div className="container signature__grid">
+        <div className="signature__art">
+          <span className="signature__ring" aria-hidden="true" />
+          <BurgerArt recipe="steak" mode="explode" exploded={inView} />
         </div>
-        <div className="split__text">
-          <span className="eyebrow">The signature</span>
-          <h2>Steak Inside</h2>
-          <p className="lead">
-            The burger that put us on the map. Fair warning: it drips from the first
-            bite to the last. Grab extra napkins.
-          </p>
-          <ul className="checklist">
-            {layers.map((l) => <li key={l}>{l}</li>)}
-          </ul>
-          <Link to="/menu" className="btn btn--dark">Order Steak Inside</Link>
+
+        <div className="signature__text">
+          <Reveal><span className="eyebrow eyebrow--yellow">The People's Champ</span></Reveal>
+          <Reveal as="h2" delay={80}>Steak<br />Inside</Reveal>
+          <Reveal as="p" delay={160} className="signature__lead">
+            The burger that made Burger Lab famous. It drips from the first bite to the last — grab extra napkins.
+          </Reveal>
+          <ol className="layers">
+            {layers.map(([t, d], i) => (
+              <Reveal as="li" key={t} delay={220 + i * 90}>
+                <span className="layers__n">0{i + 1}</span>
+                <div><strong>{t}</strong><span>{d}</span></div>
+              </Reveal>
+            ))}
+          </ol>
+          <Reveal delay={600}>
+            <Link to="/menu" className="btn btn--yellow btn--lg">Order Steak Inside</Link>
+          </Reveal>
         </div>
       </div>
     </section>

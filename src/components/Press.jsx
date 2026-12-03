@@ -12,17 +12,18 @@ export default function Press() {
   return (
     <section className="press">
       <div className="container press__inner">
-        <span className="eyebrow eyebrow--light">In the press</span>
-        <blockquote key={i} className="press__quote">“{press[i].quote}”</blockquote>
-        <cite>{press[i].source}</cite>
+        <span className="press__mark" aria-hidden="true">“</span>
+        <div className="press__stage">
+          {press.map((p, n) => (
+            <figure key={n} className={`press__item ${n === i ? 'is-active' : ''}`} aria-hidden={n !== i}>
+              <blockquote>{p.quote}</blockquote>
+              <figcaption>— {p.source}</figcaption>
+            </figure>
+          ))}
+        </div>
         <div className="dots">
           {press.map((_, n) => (
-            <button
-              key={n}
-              className={n === i ? 'is-active' : ''}
-              onClick={() => setI(n)}
-              aria-label={`Quote ${n + 1}`}
-            />
+            <button key={n} className={n === i ? 'is-active' : ''} onClick={() => setI(n)} aria-label={`Quote ${n + 1}`} />
           ))}
         </div>
       </div>

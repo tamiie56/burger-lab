@@ -3,6 +3,7 @@ import { Link } from '../router.jsx'
 import { useCart } from '../context/CartContext.jsx'
 import { CartLines } from '../components/CartDrawer.jsx'
 import { CheckIcon } from '../components/Icons.jsx'
+import PageHero from '../components/PageHero.jsx'
 import { info } from '../data/info.js'
 import { taka } from '../utils/format.js'
 
@@ -70,10 +71,12 @@ export default function Checkout() {
 
   if (placed) {
     return (
+      <>
+      <PageHero small eyebrow="Order sent" title="Thank you" />
       <section className="section">
         <div className="container narrow center-text">
           <div className="success-icon"><CheckIcon width={32} height={32} /></div>
-          <h1 className="h2">Thanks, {placed.name.split(' ')[0]}!</h1>
+          <h2 className="h2">Thanks, {placed.name.split(' ')[0]}!</h2>
           <p className="lead">
             Your order <strong>{placed.id}</strong> ({taka(placed.total)}) has been sent to us on WhatsApp.
             We'll confirm shortly. If WhatsApp didn't open, please call {info.phone}.
@@ -84,25 +87,30 @@ export default function Checkout() {
           </div>
         </div>
       </section>
+      </>
     )
   }
 
   if (lines.length === 0) {
     return (
+      <>
+      <PageHero small eyebrow="Checkout" title="Your bag" />
       <section className="section">
         <div className="container narrow center-text">
-          <h1 className="h2">Your bag is empty</h1>
+          <h2 className="h2">Your bag is empty</h2>
           <p className="lead">Add something tasty from the menu first.</p>
           <Link to="/menu" className="btn btn--primary">Browse the menu</Link>
         </div>
       </section>
+      </>
     )
   }
 
   return (
-    <section className="section section--tight">
+    <>
+    <PageHero small eyebrow="Almost there" title="Checkout" />
+    <section className="section">
       <div className="container">
-        <h1 className="h2 checkout__title">Checkout</h1>
         <div className="checkout">
           <form className="form card" onSubmit={submit} noValidate>
             <div className="segmented" role="radiogroup" aria-label="Order type">
@@ -164,5 +172,6 @@ export default function Checkout() {
         </div>
       </div>
     </section>
+    </>
   )
 }
