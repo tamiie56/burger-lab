@@ -87,9 +87,6 @@ export default function Hero() {
             <Link to="/menu" className="btn btn--char">Order online</Link>
           </div>
         </div>
-
-        <span className="zoom__scroll" aria-hidden="true">Scroll</span>
-        <div className="zoom__hint" aria-hidden="true"><span /></div>
       </div>
     </section>
   )

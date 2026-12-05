@@ -1,12 +1,23 @@
+import { useEffect, useRef, useState } from 'react'
 import { Link } from '../router.jsx'
 import { info } from '../data/info.js'
 import { DAYS, to12h } from '../utils/format.js'
 import { useOpenStatus } from '../hooks/useOpenStatus.js'
-import { useInView } from './Reveal.jsx'
 
 export default function Footer() {
   const status = useOpenStatus()
-  const [markRef, markIn] = useInView({ threshold: 0.3 })
+  const markRef = useRef(null)
+  const [markIn, setMarkIn] = useState(false)
+
+  // the big wordmark pops in every time it scrolls into view
+  useEffect(() => {
+    const el = markRef.current
+    if (!el) return
+    if (!('IntersectionObserver' in window)) return setMarkIn(true)
+    const obs = new IntersectionObserver(([e]) => setMarkIn(e.isIntersecting), { threshold: 0.35 })
+    obs.observe(el)
+    return () => obs.disconnect()
+  }, [])
   const sameHours = info.hours.every((h) => h.open === info.hours[0].open && h.close === info.hours[0].close)
 
   return (
