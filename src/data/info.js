@@ -31,30 +31,30 @@ export const info = {
 // Photos. These are Unsplash placeholders — replace with real Burger Lab photos
 // by putting files in /public/images and using paths like '/images/hero-1.jpg'.
 // ---------------------------------------------------------------------------
-const u = (id, w = 1600) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`
+const u = (id, w = 1200) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=70`
 
 export const photos = {
   // Home hero: the photo that grows to fill the screen as you scroll
-  hero: u('photo-1568901346375-23c9450c58cd', 2200),
+  hero: u('photo-1568901346375-23c9450c58cd', 1800),
   // Horizontal gallery on the home page
   strip: [
-    { src: u('photo-1553979459-d2229ba7433b', 1200), caption: 'Big Bang', shape: 'tall' },
-    { src: u('photo-1541592106381-b31e9677c0e5', 1200), caption: 'Lab Fries with creamy chilli sauce', shape: 'wide' },
-    { src: u('photo-1607013251379-e6eecfffe234', 1200), caption: 'Cheese Mania', shape: 'square' },
-    { src: u('photo-1530554764233-e79e16c91d08', 1200), caption: 'Everything that goes inside', shape: 'tall' },
-    { src: u('photo-1763689389824-dd2cea2e5772', 1200), caption: 'Burger, fries and a cold drink', shape: 'wide' },
-    { src: u('photo-1572490122747-3968b75cc699', 1000), caption: 'Shakes for the volcano sauce', shape: 'square' },
+    { src: u('photo-1553979459-d2229ba7433b', 900), caption: 'Big Bang', shape: 'tall' },
+    { src: u('photo-1541592106381-b31e9677c0e5', 900), caption: 'Lab Fries with creamy chilli sauce', shape: 'wide' },
+    { src: u('photo-1607013251379-e6eecfffe234', 900), caption: 'Cheese Mania', shape: 'square' },
+    { src: u('photo-1530554764233-e79e16c91d08', 900), caption: 'Everything that goes inside', shape: 'tall' },
+    { src: u('photo-1763689389824-dd2cea2e5772', 900), caption: 'Burger, fries and a cold drink', shape: 'wide' },
+    { src: u('photo-1572490122747-3968b75cc699', 800), caption: 'Shakes for the volcano sauce', shape: 'square' },
   ],
   // Page-header backgrounds. Photo, .gif or .mp4/.webm all work: drop your file in /public/images
   // and use a path like '/images/menu-bg.mp4'.
   heroes: {
-    default: u('photo-1568901346375-23c9450c58cd', 2000),
-    menu: u('photo-1568901346375-23c9450c58cd', 2000),
-    about: u('photo-1530554764233-e79e16c91d08', 2000),
-    contact: u('photo-1607013251379-e6eecfffe234', 2000),
+    default: u('photo-1568901346375-23c9450c58cd', 1600),
+    menu: u('photo-1568901346375-23c9450c58cd', 1600),
+    about: u('photo-1530554764233-e79e16c91d08', 1600),
+    contact: u('photo-1607013251379-e6eecfffe234', 1600),
   },
-  about: [u('photo-1767065703793-7012f5fced19', 1400), u('photo-1655895176036-bf1a11326e5c', 1000)],
-  contact: u('photo-1550547660-d9450f859349', 1400),
+  about: [u('photo-1767065703793-7012f5fced19', 1100), u('photo-1655895176036-bf1a11326e5c', 800)],
+  contact: u('photo-1550547660-d9450f859349', 1100),
 }
 
 export const press = [

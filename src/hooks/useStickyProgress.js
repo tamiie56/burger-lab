@@ -21,15 +21,19 @@ export function useStickyProgress(onProgress) {
       cb.current(p, el)
     }
     const request = () => {
-      if (!frame) frame = requestAnimationFrame(update)
+      if (near && !frame) frame = requestAnimationFrame(update)
     }
 
+    let near = true
+    const io = new IntersectionObserver(([e]) => { near = e.isIntersecting; if (!frame) frame = requestAnimationFrame(update) }, { rootMargin: '300px 0px' })
+    io.observe(el)
     update()
     window.addEventListener('scroll', request, { passive: true })
     window.addEventListener('resize', request)
     return () => {
       window.removeEventListener('scroll', request)
       window.removeEventListener('resize', request)
+      io.disconnect()
       cancelAnimationFrame(frame)
     }
   }, [])

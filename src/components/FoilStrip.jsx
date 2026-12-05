@@ -10,7 +10,7 @@ export default function FoilStrip() {
   const dist = useRef(0)
 
   const ref = useStickyProgress((p, el) => {
-    el.style.setProperty('--x', `${(-p * dist.current).toFixed(1)}px`)
+    if (track.current) track.current.style.setProperty('--x', `${(-p * dist.current).toFixed(1)}px`)
     el.style.setProperty('--sp', p.toFixed(4))
   })
 

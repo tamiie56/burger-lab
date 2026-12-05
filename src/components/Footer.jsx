@@ -19,6 +19,7 @@ const SMOKE = [
 export default function Footer() {
   const status = useOpenStatus()
   const markRef = useRef(null)
+  const fireRef = useRef(null)
 
   // Big wordmark: the letters rise one after another, driven by the scroll position
   // (so it is smooth in both directions), and lean up toward the cursor like a wave.
@@ -31,6 +32,15 @@ export default function Footer() {
       return
     }
 
+    const fire = fireRef.current
+    let visible = true
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting
+      fire?.classList.toggle('is-live', visible)
+      request()
+    }, { rootMargin: '200px 0px' })
+    io.observe(el)
+
     let frame = 0
     const update = () => {
       frame = 0
@@ -38,7 +48,7 @@ export default function Footer() {
       const p = Math.min(1, Math.max(0, (window.innerHeight - r.top) / (r.height * 0.95)))
       el.style.setProperty('--p', p.toFixed(4))
     }
-    const request = () => { if (!frame) frame = requestAnimationFrame(update) }
+    function request() { if (!frame) frame = requestAnimationFrame(update) }
     update()
     window.addEventListener('scroll', request, { passive: true })
     window.addEventListener('resize', request)
@@ -54,7 +64,7 @@ export default function Footer() {
         l.style.setProperty('--lift', Math.exp(-d * d * 1.5).toFixed(3))
       })
     }
-    const onMove = (e) => { px = e.clientX; if (!move) move = requestAnimationFrame(wave) }
+    const onMove = (e) => { px = e.clientX; if (visible && !move) move = requestAnimationFrame(wave) }
     const onLeave = () => {
       cancelAnimationFrame(move)
       move = 0
@@ -64,6 +74,7 @@ export default function Footer() {
     el.addEventListener('pointerleave', onLeave)
 
     return () => {
+      io.disconnect()
       window.removeEventListener('scroll', request)
       window.removeEventListener('resize', request)
       el.removeEventListener('pointermove', onMove)
@@ -115,15 +126,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="footer__fire" aria-hidden="true">
-        <svg className="fire-defs" width="0" height="0" focusable="false">
-          <filter id="flame" x="-5%" y="-30%" width="110%" height="160%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.012 0.05" numOctaves="2" seed="3" result="n">
-              <animate attributeName="baseFrequency" dur="7s" values="0.012 0.05;0.018 0.085;0.012 0.05" repeatCount="indefinite" />
-            </feTurbulence>
-            <feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G" />
-          </filter>
-        </svg>
+      <div ref={fireRef} className="footer__fire" aria-hidden="true">
         <div className="fire-glow" />
         <div className="smoke">
           {SMOKE.map(([x, s, d, delay, dx], i) => (

@@ -27,7 +27,7 @@ export default function Preloader() {
     document.body.classList.add('no-scroll')
     const timers = []
     const start = performance.now()
-    const DURATION = 1700
+    const DURATION = 1100
     let raf = 0
 
     const finish = () => {

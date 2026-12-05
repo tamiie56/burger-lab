@@ -19,15 +19,19 @@ export function useScrollProgress() {
       el.style.setProperty('--p', p.toFixed(4))
     }
     const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update)
+      if (near && !frame) frame = requestAnimationFrame(update)
     }
 
+    let near = true
+    const io = new IntersectionObserver(([e]) => { near = e.isIntersecting; if (!frame) frame = requestAnimationFrame(update) }, { rootMargin: '300px 0px' })
+    io.observe(el)
     update()
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll)
     return () => {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
+      io.disconnect()
       cancelAnimationFrame(frame)
     }
   }, [])

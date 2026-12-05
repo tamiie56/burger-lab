@@ -10,5 +10,5 @@ export default function Img({ src, alt, className = '', ...rest }) {
       </div>
     )
   }
-  return <img src={src} alt={alt} className={className} loading="lazy" onError={() => setFailed(true)} {...rest} />
+  return <img src={src} alt={alt} className={className} loading="lazy" decoding="async" onError={() => setFailed(true)} {...rest} />
 }
