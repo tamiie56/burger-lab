@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useRouter } from '../router.jsx'
 import { useCart } from '../context/CartContext.jsx'
 import { info } from '../data/info.js'
@@ -26,6 +26,8 @@ export function Logo() {
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [dark, setDark] = useState(false) // true = dark text (the section behind the bar is light)
+  const headerRef = useRef(null)
   const { count, setOpen: openCart } = useCart()
   const { path } = useRouter()
 
@@ -36,6 +38,41 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // The bar is transparent, so pick white or dark text from whatever is behind it.
+  useEffect(() => {
+    let timer = 0
+    const probe = () => {
+      timer = 0
+      const h = headerRef.current
+      if (!h) return
+      const hit = document.elementsFromPoint(window.innerWidth / 2, Math.min(h.offsetHeight / 2, 36))
+      const el = hit.find((n) => !h.contains(n) && !n.closest('.mobile-nav'))
+      if (!el) return
+      if (el.tagName === 'IMG' || el.tagName === 'VIDEO') return setDark(false) // photos: keep white text
+      let n = el
+      let lum = 0.99 // page background is light paper
+      while (n && n !== document.documentElement) {
+        const m = getComputedStyle(n).backgroundColor.match(/[\d.]+/g)
+        if (m && (m.length < 4 || parseFloat(m[3]) > 0.5)) {
+          lum = (0.299 * +m[0] + 0.587 * +m[1] + 0.114 * +m[2]) / 255
+          break
+        }
+        n = n.parentElement
+      }
+      setDark(lum > 0.6)
+    }
+    // run at most every ~100ms so it never competes with the scroll animations
+    const request = () => { if (!timer) timer = window.setTimeout(probe, 100) }
+    request()
+    window.addEventListener('scroll', request, { passive: true })
+    window.addEventListener('resize', request)
+    return () => {
+      window.removeEventListener('scroll', request)
+      window.removeEventListener('resize', request)
+      window.clearTimeout(timer)
+    }
+  }, [path])
+
   useEffect(() => setOpen(false), [path])
   useEffect(() => {
     document.body.classList.toggle('no-scroll', open)
@@ -43,7 +80,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className={`header ${scrolled ? 'is-scrolled' : ''}`}>
+      <header ref={headerRef} className={`header ${scrolled ? 'is-scrolled' : ''} ${dark ? 'is-dark' : ''}`}>
         <div className="container header__inner">
           <Link to="/" aria-label="Burger Lab home" className="header__logo"><Logo /></Link>
 

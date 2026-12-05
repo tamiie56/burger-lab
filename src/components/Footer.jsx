@@ -7,16 +7,58 @@ import { useOpenStatus } from '../hooks/useOpenStatus.js'
 export default function Footer() {
   const status = useOpenStatus()
   const markRef = useRef(null)
-  const [markIn, setMarkIn] = useState(false)
 
-  // the big wordmark pops in every time it scrolls into view
+  // Big wordmark: the letters rise one after another, driven by the scroll position
+  // (so it is smooth in both directions), and lean up toward the cursor like a wave.
   useEffect(() => {
     const el = markRef.current
     if (!el) return
-    if (!('IntersectionObserver' in window)) return setMarkIn(true)
-    const obs = new IntersectionObserver(([e]) => setMarkIn(e.isIntersecting), { threshold: 0.35 })
-    obs.observe(el)
-    return () => obs.disconnect()
+    const letters = [...el.children]
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      el.style.setProperty('--p', '1')
+      return
+    }
+
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const r = el.getBoundingClientRect()
+      const p = Math.min(1, Math.max(0, (window.innerHeight - r.top) / (r.height * 0.95)))
+      el.style.setProperty('--p', p.toFixed(4))
+    }
+    const request = () => { if (!frame) frame = requestAnimationFrame(update) }
+    update()
+    window.addEventListener('scroll', request, { passive: true })
+    window.addEventListener('resize', request)
+
+    let move = 0
+    let px = 0
+    const wave = () => {
+      move = 0
+      const size = parseFloat(getComputedStyle(el).fontSize)
+      letters.forEach((l) => {
+        const b = l.getBoundingClientRect()
+        const d = (px - (b.left + b.width / 2)) / (size * 0.9)
+        l.style.setProperty('--lift', Math.exp(-d * d * 1.5).toFixed(3))
+      })
+    }
+    const onMove = (e) => { px = e.clientX; if (!move) move = requestAnimationFrame(wave) }
+    const onLeave = () => {
+      cancelAnimationFrame(move)
+      move = 0
+      letters.forEach((l) => l.style.setProperty('--lift', '0'))
+    }
+    el.addEventListener('pointermove', onMove)
+    el.addEventListener('pointerleave', onLeave)
+
+    return () => {
+      window.removeEventListener('scroll', request)
+      window.removeEventListener('resize', request)
+      el.removeEventListener('pointermove', onMove)
+      el.removeEventListener('pointerleave', onLeave)
+      cancelAnimationFrame(frame)
+      cancelAnimationFrame(move)
+    }
   }, [])
   const sameHours = info.hours.every((h) => h.open === info.hours[0].open && h.close === info.hours[0].close)
 
@@ -61,7 +103,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div ref={markRef} className={`footer__mark ${markIn ? 'is-in' : ''}`} aria-hidden="true">
+      <div ref={markRef} className="footer__mark" aria-hidden="true">
         {[...'Burger Lab'].map((ch, i) => (
           <span key={i} style={{ '--i': i }}>{ch === ' ' ? ' ' : ch}</span>
         ))}
