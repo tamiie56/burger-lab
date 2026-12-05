@@ -35,7 +35,7 @@ const u = (id, w = 1600) => `https://images.unsplash.com/${id}?auto=format&fit=c
 
 export const photos = {
   // Home hero: the photo that grows to fill the screen as you scroll
-  hero: u('photo-1777634659945-fae3d53ea1dd', 2200),
+  hero: '/images/hero-burger.webp',
   // Horizontal gallery on the home page
   strip: [
     { src: u('photo-1553979459-d2229ba7433b', 1200), caption: 'Big Bang', shape: 'tall' },

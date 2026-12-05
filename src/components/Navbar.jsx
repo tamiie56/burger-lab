@@ -12,12 +12,7 @@ const links = [
 ]
 
 export function Logo() {
-  return (
-    <span className="logo">
-      <span className="logo__burger">Burger</span>
-      <span className="logo__lab">Lab</span>
-    </span>
-  )
+  return <img className="logo-img" src="/images/logo.png" alt="Burger Lab" width="52" height="52" />
 }
 
 export default function Navbar() {
