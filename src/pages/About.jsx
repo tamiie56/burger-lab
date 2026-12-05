@@ -24,7 +24,7 @@ export default function About() {
             text="Burger Lab started as a small counter for students from the nearby universities. It stayed small. The burgers didn't."
           />
           <div className="about-story__row">
-            <Reveal className="about-story__photo mask">
+            <Reveal className="about-story__photo">
               <Img src={photos.about[0]} alt="A Burger Lab burger with fries" />
             </Reveal>
             <div className="about-story__text">

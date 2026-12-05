@@ -4,6 +4,12 @@ import { info } from '../data/info.js'
 import { DAYS, to12h } from '../utils/format.js'
 import { useOpenStatus } from '../hooks/useOpenStatus.js'
 
+const EMBERS = [
+  [6, 5, 4.2, 0], [13, 7, 5.6, 1.4], [21, 4, 3.8, 2.6], [29, 6, 5.1, 0.7], [37, 8, 6.2, 3.1],
+  [45, 5, 4.4, 1.9], [53, 6, 5.4, 0.3], [61, 4, 3.9, 2.2], [69, 7, 5.9, 3.6], [77, 5, 4.6, 1.1],
+  [85, 6, 5.2, 2.8], [93, 4, 4.0, 0.9],
+]
+
 export default function Footer() {
   const status = useOpenStatus()
   const markRef = useRef(null)
@@ -103,10 +109,26 @@ export default function Footer() {
         </div>
       </div>
 
-      <div ref={markRef} className="footer__mark" aria-hidden="true">
-        {[...'Burger Lab'].map((ch, i) => (
-          <span key={i} style={{ '--i': i }}>{ch === ' ' ? ' ' : ch}</span>
-        ))}
+      <div className="footer__fire" aria-hidden="true">
+        <svg className="fire-defs" width="0" height="0" focusable="false">
+          <filter id="flame" x="-5%" y="-30%" width="110%" height="160%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.012 0.05" numOctaves="2" seed="3" result="n">
+              <animate attributeName="baseFrequency" dur="7s" values="0.012 0.05;0.018 0.085;0.012 0.05" repeatCount="indefinite" />
+            </feTurbulence>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </svg>
+        <div className="fire-glow" />
+        <div className="embers">
+          {EMBERS.map(([x, s, d, delay], i) => (
+            <span key={i} style={{ '--x': `${x}%`, '--s': `${s}px`, '--d': `${d}s`, '--delay': `-${delay}s` }} />
+          ))}
+        </div>
+        <div ref={markRef} className="footer__mark">
+          {[...'Burger Lab'].map((ch, i) => (
+            <span key={i} style={{ '--i': i }}>{ch === ' ' ? ' ' : ch}</span>
+          ))}
+        </div>
       </div>
 
       <div className="container footer__bottom">

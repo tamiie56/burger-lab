@@ -1,22 +1,8 @@
 import { useEffect } from 'react'
 
-// Page scroll progress bar + magnetic buttons (mouse devices only)
+// Magnetic buttons (mouse devices only)
 export function useGlobalFx() {
   useEffect(() => {
-    const root = document.documentElement
-    let frame = 0
-    const update = () => {
-      frame = 0
-      const max = root.scrollHeight - window.innerHeight
-      root.style.setProperty('--page', max > 0 ? (window.scrollY / max).toFixed(4) : '0')
-    }
-    const request = () => { if (!frame) frame = requestAnimationFrame(update) }
-    update()
-    window.addEventListener('scroll', request, { passive: true })
-    window.addEventListener('resize', request)
-    const ro = new ResizeObserver(request)
-    ro.observe(document.body)
-
     let cur = null
     const reset = (el) => { el.style.setProperty('--mx', '0px'); el.style.setProperty('--my', '0px') }
     const move = (e) => {
@@ -32,11 +18,7 @@ export function useGlobalFx() {
     if (fine) document.addEventListener('pointermove', move, { passive: true })
 
     return () => {
-      window.removeEventListener('scroll', request)
-      window.removeEventListener('resize', request)
       document.removeEventListener('pointermove', move)
-      ro.disconnect()
-      cancelAnimationFrame(frame)
     }
   }, [])
 }

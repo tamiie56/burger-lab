@@ -35,7 +35,6 @@ export default function App() {
   return (
     <>
       <Preloader />
-      <div className="progress" aria-hidden="true" />
       <Navbar />
       <main><Page key={path} /></main>
       <Footer />
