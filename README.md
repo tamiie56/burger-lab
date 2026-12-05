@@ -19,7 +19,8 @@ When you deploy (Netlify/Vercel), all routes have to fall back to `index.html`. 
 ## Edit content
 - **Menu, prices, photos, add-ons:** `public/data/menu.json` (no code change needed).
   Items with `"priceVerified": false` have placeholder prices.
-- **Phone, WhatsApp, hours, delivery fee, hero images:** `src/data/info.js` (look for `TODO`).
+- **Phone, WhatsApp, hours, delivery fee:** `src/data/info.js` (look for `TODO`).
+- **Site photos (hero, home gallery, about, contact):** `photos` in `src/data/info.js`. They are Unsplash placeholders for now.
 - **Your own photos:** put them in `public/images/` and set `"image": "/images/steak-inside.jpg"`.
 
 ## How ordering works

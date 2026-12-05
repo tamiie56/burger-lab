@@ -12,12 +12,12 @@ export default function Press() {
   return (
     <section className="press">
       <div className="container press__inner">
-        <span className="press__mark" aria-hidden="true">“</span>
+        <p className="press__label">What The Daily Star wrote about us</p>
         <div className="press__stage">
           {press.map((p, n) => (
             <figure key={n} className={`press__item ${n === i ? 'is-active' : ''}`} aria-hidden={n !== i}>
               <blockquote>{p.quote}</blockquote>
-              <figcaption>— {p.source}</figcaption>
+              <figcaption>{p.source}</figcaption>
             </figure>
           ))}
         </div>

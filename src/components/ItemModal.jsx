@@ -71,8 +71,8 @@ export default function ItemModal({ item, addons = [], onClose }) {
             <span>{qty}</span>
             <button onClick={() => setQty((q) => q + 1)} aria-label="Increase"><PlusIcon width={16} height={16} /></button>
           </div>
-          <button className="btn btn--primary modal__add" onClick={submit}>
-            Add to order · {taka(unit * qty)}
+          <button className="btn btn--char modal__add" onClick={submit}>
+            Add to order <span className="btn__price">{taka(unit * qty)}</span>
           </button>
         </div>
       </div>

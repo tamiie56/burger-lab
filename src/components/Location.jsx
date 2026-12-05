@@ -12,8 +12,7 @@ export default function Location() {
     <section className="section visit-section" id="visit">
       <div className="container visit">
         <Reveal className="visit__info">
-          <span className="eyebrow">Visit us</span>
-          <h2>Find the Lab</h2>
+          <h2 className="visit__title">Come by the Lab</h2>
           <p className="visit__address">
             <PinIcon /> <span>{info.address}<small>{info.landmark}</small></span>
           </p>
@@ -31,8 +30,8 @@ export default function Location() {
           </div>
 
           <div className="btn-row">
-            <a href={info.mapLink} target="_blank" rel="noreferrer" className="btn btn--accent">Get directions</a>
-            <a href={info.phoneHref} className="btn btn--outline">Call us</a>
+            <a href={info.mapLink} target="_blank" rel="noreferrer" className="btn btn--char">Get directions</a>
+            <a href={info.phoneHref} className="btn btn--line">Call us</a>
           </div>
         </Reveal>
         <Reveal className="visit__map" delay={120}>

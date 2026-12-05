@@ -53,7 +53,7 @@ export default function Navbar() {
           </nav>
 
           <div className="header__actions">
-            <Link to="/menu" className="btn btn--sm btn--accent hide-md">Order now</Link>
+            <Link to="/menu" className="btn btn--sm btn--char hide-md">Order now</Link>
             <button
               className="icon-btn cart-btn"
               onClick={() => openCart(true)}
@@ -88,8 +88,8 @@ export default function Navbar() {
           ))}
         </nav>
         <div className="container mobile-nav__foot">
-          <Link to="/menu" className="btn btn--accent btn--block btn--lg">Order now</Link>
-          <a href={info.phoneHref} className="btn btn--glass btn--block">Call {info.phone}</a>
+          <Link to="/menu" className="btn btn--mustard btn--block btn--lg">Order now</Link>
+          <a href={info.phoneHref} className="btn btn--line-light btn--block">Call {info.phone}</a>
         </div>
       </div>
     </>

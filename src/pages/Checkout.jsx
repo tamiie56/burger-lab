@@ -4,7 +4,7 @@ import { useCart } from '../context/CartContext.jsx'
 import { CartLines } from '../components/CartDrawer.jsx'
 import { CheckIcon } from '../components/Icons.jsx'
 import PageHero from '../components/PageHero.jsx'
-import { info, photos } from '../data/info.js'
+import { info } from '../data/info.js'
 import { taka } from '../utils/format.js'
 
 const PHONE_RE = /^(?:\+?88)?01[3-9]\d{8}$/
@@ -72,7 +72,7 @@ export default function Checkout() {
   if (placed) {
     return (
       <>
-      <PageHero small image={photos.pages.checkout} eyebrow="Order sent" title="Thank you" />
+      <PageHero small eyebrow="Order sent" title="Thank you" />
       <section className="section">
         <div className="container narrow center-text">
           <div className="success-icon"><CheckIcon width={32} height={32} /></div>
@@ -82,8 +82,8 @@ export default function Checkout() {
             We'll confirm shortly. If WhatsApp didn't open, please call {info.phone}.
           </p>
           <div className="btn-row btn-row--center">
-            <Link to="/menu" className="btn btn--primary">Order more</Link>
-            <a href={info.phoneHref} className="btn btn--outline">Call the shop</a>
+            <Link to="/menu" className="btn btn--char">Order more</Link>
+            <a href={info.phoneHref} className="btn btn--line">Call the shop</a>
           </div>
         </div>
       </section>
@@ -94,12 +94,12 @@ export default function Checkout() {
   if (lines.length === 0) {
     return (
       <>
-      <PageHero small image={photos.pages.checkout} eyebrow="Checkout" title="Your bag" />
+      <PageHero small eyebrow="Checkout" title="Your bag" />
       <section className="section">
         <div className="container narrow center-text">
           <h2 className="h2">Your bag is empty</h2>
           <p className="lead">Add something tasty from the menu first.</p>
-          <Link to="/menu" className="btn btn--primary">Browse the menu</Link>
+          <Link to="/menu" className="btn btn--char">Browse the menu</Link>
         </div>
       </section>
       </>
@@ -108,7 +108,7 @@ export default function Checkout() {
 
   return (
     <>
-    <PageHero small image={photos.pages.checkout} eyebrow="Almost there" title="Checkout" />
+    <PageHero small eyebrow="Almost there" title="Checkout" />
     <section className="section">
       <div className="container">
         <div className="checkout">
@@ -157,7 +157,7 @@ export default function Checkout() {
             </div>
 
             <p className="muted small">Payment: cash on {type === 'delivery' ? 'delivery' : 'pickup'}.</p>
-            <button className="btn btn--accent btn--block btn--lg">Place order · {taka(total)}</button>
+            <button className="btn btn--char btn--block btn--lg">Place order <span className="btn__price">{taka(total)}</span></button>
           </form>
 
           <aside className="summary card">

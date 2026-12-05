@@ -53,7 +53,7 @@ export default function CartDrawer() {
           <div className="drawer__empty">
             <BagIcon width={40} height={40} />
             <p>Your bag is empty.</p>
-            <Link to="/menu" className="btn btn--primary" onClick={() => setOpen(false)}>Browse the menu</Link>
+            <Link to="/menu" className="btn btn--char" onClick={() => setOpen(false)}>Browse the menu</Link>
           </div>
         ) : (
           <>
@@ -61,7 +61,7 @@ export default function CartDrawer() {
             <div className="drawer__foot">
               <div className="row"><span>Subtotal</span><strong>{taka(subtotal)}</strong></div>
               <p className="muted small">Delivery fee calculated at checkout.</p>
-              <Link to="/checkout" className="btn btn--primary btn--block" onClick={() => setOpen(false)}>
+              <Link to="/checkout" className="btn btn--char btn--block" onClick={() => setOpen(false)}>
                 Checkout
               </Link>
             </div>

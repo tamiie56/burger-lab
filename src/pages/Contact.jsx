@@ -27,7 +27,7 @@ export default function Contact() {
 
   return (
     <>
-      <PageHero image={photos.pages.contact} eyebrow="Get in touch" title="Contact us">
+      <PageHero image={photos.contact} eyebrow="Get in touch" title="Contact us">
         Questions, bulk orders or feedback — we'd love to hear from you.
       </PageHero>
 
@@ -61,7 +61,7 @@ export default function Contact() {
               <textarea id="c-msg" name="message" rows="5" value={form.message} onChange={update} />
               {errors.message && <span className="error">{errors.message}</span>}
             </div>
-            <button className="btn btn--accent btn--block btn--lg">Send via WhatsApp</button>
+            <button className="btn btn--char btn--block btn--lg">Send via WhatsApp</button>
           </form>
         </div>
       </section>
