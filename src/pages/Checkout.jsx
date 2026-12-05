@@ -5,6 +5,8 @@ import { CartLines } from '../components/CartDrawer.jsx'
 import { CheckIcon } from '../components/Icons.jsx'
 import PageHero from '../components/PageHero.jsx'
 import { info } from '../data/info.js'
+import { useSettings } from '../hooks/useSettings.js'
+import { saveOrder } from '../lib/api.js'
 import { taka } from '../utils/format.js'
 
 const PHONE_RE = /^(?:\+?88)?01[3-9]\d{8}$/
@@ -37,6 +39,7 @@ function buildMessage(order) {
 
 export default function Checkout() {
   const { lines, subtotal, clear } = useCart()
+  const settings = useSettings()
   const [type, setType] = useState('delivery')
   const [form, setForm] = useState({ name: '', phone: '', address: '', note: '' })
   const [errors, setErrors] = useState({})
@@ -46,12 +49,13 @@ export default function Checkout() {
     document.title = 'Checkout | Burger Lab'
   }, [])
 
-  const fee = type === 'delivery' ? info.deliveryFee : 0
+  const fee = type === 'delivery' ? settings.deliveryFee : 0
   const total = subtotal + fee
   const update = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
   const submit = (e) => {
     e.preventDefault()
+    if (!settings.acceptingOrders) return
     const err = {}
     if (!form.name.trim()) err.name = 'Please enter your name'
     if (!PHONE_RE.test(form.phone.replace(/[\s-]/g, ''))) err.phone = 'Enter a valid Bangladeshi mobile number'
@@ -63,7 +67,8 @@ export default function Checkout() {
       id: `BL-${Date.now().toString(36).toUpperCase().slice(-6)}`,
       lines, subtotal, fee, total, type, ...form,
     }
-    window.open(`https://wa.me/${info.whatsapp}?text=${encodeURIComponent(buildMessage(order))}`, '_blank')
+    window.open(`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(buildMessage(order))}`, '_blank')
+    saveOrder(order) // also keep a copy in the admin panel (never blocks WhatsApp)
     setPlaced(order)
     clear()
     window.scrollTo({ top: 0 })
@@ -156,8 +161,11 @@ export default function Checkout() {
               <input id="note" name="note" placeholder="Less spicy, no onions…" value={form.note} onChange={update} />
             </div>
 
+            {!settings.acceptingOrders && (
+              <p className="notice">We are not taking online orders right now. Please call {info.phone}.</p>
+            )}
             <p className="muted small">Payment: cash on {type === 'delivery' ? 'delivery' : 'pickup'}.</p>
-            <button className="btn btn--char btn--block btn--lg">Place order <span className="btn__price">{taka(total)}</span></button>
+            <button className="btn btn--char btn--block btn--lg" disabled={!settings.acceptingOrders}>Place order <span className="btn__price">{taka(total)}</span></button>
           </form>
 
           <aside className="summary card">

@@ -37,3 +37,16 @@ src/pages/              Home, MenuPage, About, Contact, Checkout, NotFound
 src/components/         Navbar, Footer, Hero, MenuCard, ItemModal, CartDrawer, ...
 src/index.css           all styles (design tokens in :root)
 ```
+
+
+## Supabase + admin panel
+
+1. **Supabase** > SQL Editor: run `supabase/schema.sql`, then `supabase/seed.sql` (loads the current menu).
+2. **Authentication > Users > Add user**: create your admin email + password (tick "Auto confirm").
+3. SQL Editor: `insert into admins (email) values ('your@email.com');`
+4. **Project Settings > API**: copy the Project URL and the `anon` public key.
+5. Local: copy `.env.example` to `.env` and fill both values. Vercel: add the same two variables under Settings > Environment Variables, then redeploy.
+6. Open `/admin`, sign in. You can manage orders, the menu (with photo upload), categories, add-ons, contact messages, delivery fee, WhatsApp number and an orders on/off switch.
+
+Orders and contact messages are still sent on WhatsApp as before; a copy is saved to the database too.
+If the two variables are missing the site keeps working from `public/data/menu.json`.

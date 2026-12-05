@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { useRouter } from './router.jsx'
 import { useCart } from './context/CartContext.jsx'
 import Preloader from './components/Preloader.jsx'
@@ -14,6 +14,9 @@ import Contact from './pages/Contact.jsx'
 import Checkout from './pages/Checkout.jsx'
 import NotFound from './pages/NotFound.jsx'
 
+// Admin panel is loaded only when /admin is opened, so it never slows down the public site
+const Admin = lazy(() => import('./pages/Admin.jsx'))
+
 const routes = {
   '/': Home,
   '/menu': MenuPage,
@@ -26,11 +29,20 @@ export default function App() {
   const { path } = useRouter()
   const { toast } = useCart()
   useGlobalFx()
+  const isAdmin = path === '/admin' || path.startsWith('/admin/')
   const Page = routes[path.replace(/\/+$/, '') || '/'] || NotFound
 
   useEffect(() => {
     if (path === '/') document.title = 'Burger Lab | Messy Burgers in Bashundhara, Dhaka'
   }, [path])
+
+  if (isAdmin) {
+    return (
+      <Suspense fallback={null}>
+        <Admin />
+      </Suspense>
+    )
+  }
 
   return (
     <>
