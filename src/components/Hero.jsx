@@ -26,6 +26,17 @@ export default function Hero() {
   return (
     <section className="zoom" ref={ref}>
       <div className="zoom__pin">
+        {/* decoration only: lab-style rings and logo stars that fade out as the photo grows */}
+        <div className="zoom__deco" aria-hidden="true">
+          <i className="zoom__ring zoom__ring--1" />
+          <i className="zoom__ring zoom__ring--2" />
+          {['a', 'b', 'c', 'd'].map((k) => (
+            <svg key={k} className={`zoom__star zoom__star--${k}`} viewBox="0 0 24 24">
+              <polygon points="12,1.5 15.2,8.6 23,9.4 17.2,14.6 18.9,22.2 12,18.2 5.1,22.2 6.8,14.6 1,9.4 8.8,8.6" fill="currentColor" />
+            </svg>
+          ))}
+        </div>
+
         <h1 className="zoom__word zoom__word--out" aria-label="Burger Lab">
           {WORD.map((w) => (
             <span key={w} className="zoom__line" aria-hidden="true">
