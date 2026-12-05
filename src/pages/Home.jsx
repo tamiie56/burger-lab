@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import Hero from '../components/Hero.jsx'
 import Marquee from '../components/Marquee.jsx'
-import Method from '../components/Method.jsx'
 import MenuList from '../components/MenuList.jsx'
 import FoilStrip from '../components/FoilStrip.jsx'
 import Press from '../components/Press.jsx'
@@ -21,7 +20,6 @@ export default function Home() {
       <Hero />
       <Marquee items={tape} />
       <MenuList items={burgers} loading={loading} onSelect={setSelected} />
-      <Method />
       <FoilStrip />
       <Press />
       <Location />

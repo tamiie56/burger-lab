@@ -45,6 +45,14 @@ export const photos = {
     { src: u('photo-1763689389824-dd2cea2e5772', 1200), caption: 'Burger, fries and a cold drink', shape: 'wide' },
     { src: u('photo-1572490122747-3968b75cc699', 1000), caption: 'Shakes for the volcano sauce', shape: 'square' },
   ],
+  // Page-header backgrounds. Photo, .gif or .mp4/.webm all work: drop your file in /public/images
+  // and use a path like '/images/menu-bg.mp4'.
+  heroes: {
+    default: u('photo-1568901346375-23c9450c58cd', 2000),
+    menu: u('photo-1568901346375-23c9450c58cd', 2000),
+    about: u('photo-1530554764233-e79e16c91d08', 2000),
+    contact: u('photo-1607013251379-e6eecfffe234', 2000),
+  },
   about: [u('photo-1767065703793-7012f5fced19', 1400), u('photo-1655895176036-bf1a11326e5c', 1000)],
   contact: u('photo-1550547660-d9450f859349', 1400),
 }

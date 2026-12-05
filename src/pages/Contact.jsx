@@ -27,7 +27,7 @@ export default function Contact() {
 
   return (
     <>
-      <PageHero image={photos.contact} eyebrow="Get in touch" title="Contact us">
+      <PageHero bg={photos.heroes.contact} eyebrow="Get in touch" title="Contact us">
         Questions, bulk orders or feedback — we'd love to hear from you.
       </PageHero>
 

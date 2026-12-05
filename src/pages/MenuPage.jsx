@@ -4,6 +4,7 @@ import ItemModal from '../components/ItemModal.jsx'
 import PageHero from '../components/PageHero.jsx'
 import { SearchIcon } from '../components/Icons.jsx'
 import { useMenu } from '../hooks/useMenu.js'
+import { photos } from '../data/info.js'
 
 export default function MenuPage() {
   const { data, loading, error } = useMenu()
@@ -53,7 +54,7 @@ export default function MenuPage() {
 
   return (
     <>
-      <PageHero eyebrow="Order online" title="The Menu">
+      <PageHero eyebrow="Order online" title="The Menu" bg={photos.heroes.menu}>
         Pick your burger, add extras and send your order straight to the kitchen.
       </PageHero>
 
