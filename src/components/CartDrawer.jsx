@@ -52,7 +52,7 @@ export default function CartDrawer() {
         {lines.length === 0 ? (
           <div className="drawer__empty">
             <BagIcon width={40} height={40} />
-            <p>Your bag is empty.</p>
+            <p>The sample tray is empty.</p>
             <Link to="/menu" className="btn btn--char" onClick={() => setOpen(false)}>Browse the menu</Link>
           </div>
         ) : (

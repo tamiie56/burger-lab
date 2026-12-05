@@ -1,6 +1,7 @@
 import Img from './Img.jsx'
 import { ChiliIcon, PlusIcon } from './Icons.jsx'
 import { taka } from '../utils/format.js'
+import { ElementTile } from './LabDeco.jsx'
 
 export function Spice({ level }) {
   if (!level) return null
@@ -18,6 +19,7 @@ export default function MenuCard({ item, onSelect, index = 0 }) {
       <button className="mcard__hit" onClick={() => onSelect(item)} aria-label={`View ${item.name}`} />
       <div className={`mcard__media mcard__media--${item.category}`}>
         <Img src={item.image} alt={item.name} />
+        <ElementTile name={item.name} n={index + 1} small />
         {item.badge && <span className="sticker">{item.badge}</span>}
       </div>
       <div className="mcard__body">

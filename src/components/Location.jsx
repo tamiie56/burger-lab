@@ -12,6 +12,7 @@ export default function Location() {
     <section className="section visit-section" id="visit">
       <div className="container visit">
         <Reveal className="visit__info">
+          <span className="lab-tag">Lab coordinates</span>
           <h2 className="visit__title">Come by the Lab</h2>
           <p className="visit__address">
             <PinIcon /> <span>{info.address}<small>{info.landmark}</small></span>

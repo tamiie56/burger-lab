@@ -20,7 +20,7 @@ export default function About() {
 
   return (
     <>
-      <PageHero title="Small shop. Big burgers." image={photos.about[1]}>
+      <PageHero eyebrow="About the lab" title="Small shop. Big burgers." image={photos.about[1]}>
         A burger shop on Bashundhara Road, right next to Jamuna Future Park.
       </PageHero>
 
@@ -57,8 +57,9 @@ export default function About() {
 
       <section className="values-band">
         <div className="container values">
-          {values.map(([t, d]) => (
+          {values.map(([t, d], n) => (
             <div key={t} className="value">
+              <span className="lab-tag">Protocol {String(n + 1).padStart(2, '0')}</span>
               <h3>{t}</h3>
               <p>{d}</p>
             </div>

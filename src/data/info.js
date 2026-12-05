@@ -2,7 +2,7 @@
 
 export const info = {
   name: 'Burger Lab',
-  tagline: 'Messy burgers since day one.',
+  tagline: 'Messy burgers, engineered.',
   phone: '+880 1704-040370',
   phoneHref: 'tel:+8801704040370',
   whatsapp: '8801704040370', // TODO: confirm this number is on WhatsApp

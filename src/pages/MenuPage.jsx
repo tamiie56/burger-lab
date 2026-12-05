@@ -5,6 +5,8 @@ import PageHero from '../components/PageHero.jsx'
 import { SearchIcon } from '../components/Icons.jsx'
 import { useMenu } from '../hooks/useMenu.js'
 
+const SECTION_TAGS = { burgers: 'Main experiments', sides: 'Side reactions', drinks: 'Cooling solutions' }
+
 export default function MenuPage() {
   const { data, loading, error } = useMenu()
   const [query, setQuery] = useState('')
@@ -71,7 +73,7 @@ export default function MenuPage() {
             <SearchIcon width={18} height={18} />
             <input
               type="search"
-              placeholder="Search burgers, fries…"
+              placeholder="Search the lab catalogue…"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               aria-label="Search the menu"
@@ -93,7 +95,7 @@ export default function MenuPage() {
             <div key={s.id} id={s.id} className="menu-section">
               <div className="menu-section__head">
                 <h2>{s.name}</h2>
-                <span>{s.items.length} items</span>
+                <span>{SECTION_TAGS[s.id] || 'Samples'} · {s.items.length} samples</span>
               </div>
               <div className="card-grid card-grid--3">
                 {s.items.map((item, i) => (

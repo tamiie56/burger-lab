@@ -38,6 +38,7 @@ export default function FoilStrip() {
       <div className="strip__pin">
         <div className="strip__track" ref={track}>
           <div className="strip__intro">
+            <span className="lab-tag">Field notes</span>
             <h2>Wrapped in foil. Eaten with both hands.</h2>
             <p>
               Every burger is grilled when you order it and handed over hot. The sauce
@@ -45,12 +46,12 @@ export default function FoilStrip() {
             </p>
             <Link to="/about" className="btn btn--char">Read our story</Link>
           </div>
-          {photos.strip.map((ph) => (
+          {photos.strip.map((ph, n) => (
             <figure key={ph.src} className={`strip__item strip__item--${ph.shape}`}>
               <div className="strip__frame">
                 <Img src={ph.src} alt={ph.caption} />
               </div>
-              <figcaption>{ph.caption}</figcaption>
+              <figcaption><b className="fig">FIG. {String(n + 1).padStart(2, '0')}</b> {ph.caption}</figcaption>
             </figure>
           ))}
         </div>

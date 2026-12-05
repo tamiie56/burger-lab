@@ -4,6 +4,7 @@ import { photos } from '../data/info.js'
 import { useOpenStatus } from '../hooks/useOpenStatus.js'
 import { useStickyProgress, clamp01, ease } from '../hooks/useStickyProgress.js'
 import Img from './Img.jsx'
+import { Bubbles } from './LabDeco.jsx'
 
 // Home hero. The section is pinned while you scroll: the round burger photo
 // grows until it fills the screen, the wordmark pushes back and fades,
@@ -40,6 +41,11 @@ export default function Hero() {
   return (
     <section className="zoom" ref={ref}>
       <div className="zoom__pin">
+        <Bubbles />
+        <div className="hud" aria-hidden="true">
+          <span className="hud__tl">LAB NO. 01<br />BASHUNDHARA, DHAKA</span>
+          <span className="hud__tr">23.81°N 90.42°E<br />SAUCE LEVEL: MAX</span>
+        </div>
         <h1 className="zoom__word zoom__word--out" aria-label="Burger Lab">
           {WORD.map((w) => (
             <span key={w} className="zoom__line" aria-hidden="true">
@@ -68,7 +74,7 @@ export default function Hero() {
 
         <div className={`zoom__caption ${captionOn ? 'is-on' : ''}`} aria-hidden={!captionOn}>
           <div className="container">
-            <p className="zoom__kicker">The one everyone orders</p>
+            <p className="zoom__kicker">Specimen 001 · The one everyone orders</p>
             <h2>Steak Inside</h2>
             <p className="zoom__text">
               Two grilled chicken breast fillets dunked in BBQ sauce, our volcano sauce
@@ -81,7 +87,7 @@ export default function Hero() {
         </div>
 
         <div className="zoom__meta container">
-          <p>Messy burgers on Bashundhara Road, next to Jamuna Future Park.</p>
+          <p>Messy burgers, engineered on Bashundhara Road, next to Jamuna Future Park.</p>
           <div className="zoom__meta-right">
             <span className={`status ${status.open ? 'is-open' : ''}`}><i />{status.label}</span>
             <Link to="/menu" className="btn btn--char">Order online</Link>

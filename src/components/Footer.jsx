@@ -65,9 +65,9 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="container footer__cta">
-        <h2>Hungry yet?</h2>
+        <h2>Hungry for science?</h2>
         <div className="footer__cta-side">
-          <p>Order online and we'll confirm on WhatsApp. Or just call the shop.</p>
+          <p>Order online and we'll confirm on WhatsApp. Or just call the lab.</p>
           <div className="btn-row">
             <Link to="/menu" className="btn btn--mustard btn--lg">Start your order</Link>
             <a href={info.phoneHref} className="btn btn--line-light btn--lg">{info.phone}</a>
@@ -77,12 +77,12 @@ export default function Footer() {
 
       <div className="container footer__grid">
         <div>
-          <h4>Find us</h4>
+          <h4>Coordinates</h4>
           <p>{info.address}</p>
           <p className="footer__muted">{info.landmark}</p>
         </div>
         <div>
-          <h4>Hours</h4>
+          <h4>Lab hours</h4>
           {sameHours ? (
             <p>Every day, {to12h(info.hours[0].open)} to {to12h(info.hours[0].close)}</p>
           ) : (
@@ -93,7 +93,7 @@ export default function Footer() {
           <p className={`status ${status.open ? 'is-open' : ''}`}><i />{status.label}</p>
         </div>
         <div>
-          <h4>Pages</h4>
+          <h4>Index</h4>
           <ul className="footer__links">
             <li><Link to="/menu">Menu</Link></li>
             <li><Link to="/about">About</Link></li>
