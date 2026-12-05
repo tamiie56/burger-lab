@@ -19,6 +19,21 @@ export default function Hero() {
     const cap = clamp01((p - 0.6) / 0.25)
     el.style.setProperty('--zoom', zoom.toFixed(4))
     el.style.setProperty('--cap', cap.toFixed(4))
+
+    // The photo is a full-screen layer that only scales (cheap, no layout).
+    // While the circle is small the photo is scaled down to just cover it, so the
+    // whole burger sits inside the circle. Later it settles at full-screen size.
+    const vw = window.innerWidth
+    const vh = window.innerHeight
+    const vmin = Math.min(vw, vh)
+    const vmax = Math.max(vw, vh)
+    const r0 = Math.min(230, Math.max(96, vmin * 0.19))
+    const R = r0 + zoom * vmax * 0.8 // same radius the CSS clip-path uses
+    const sCircle = (1.2 * 2 * R) / vmin
+    const th = ((1 - zoom) * 6 * Math.PI) / 180 // photo tilt
+    const sScreen = (Math.cos(th) + (vmax / vmin) * Math.sin(th)) * 1.01 + 0.06 * (1 - zoom) // + room for the small vertical offset
+    el.style.setProperty('--s', Math.min(sCircle, sScreen).toFixed(4))
+    el.style.setProperty('--k', ((vmax * 0.8) / r0).toFixed(3))
     setCaptionOn(cap > 0.4)
   })
 
@@ -26,15 +41,9 @@ export default function Hero() {
   return (
     <section className="zoom" ref={ref}>
       <div className="zoom__pin">
-        {/* decoration only: lab-style rings and logo stars that fade out as the photo grows */}
-        <div className="zoom__deco" aria-hidden="true">
-          <i className="zoom__ring zoom__ring--1" />
-          <i className="zoom__ring zoom__ring--2" />
-          {['a', 'b', 'c', 'd'].map((k) => (
-            <svg key={k} className={`zoom__star zoom__star--${k}`} viewBox="0 0 24 24">
-              <polygon points="12,1.5 15.2,8.6 23,9.4 17.2,14.6 18.9,22.2 12,18.2 5.1,22.2 6.8,14.6 1,9.4 8.8,8.6" fill="currentColor" />
-            </svg>
-          ))}
+        {/* microscope-lens rim + dial ticks: sits behind the wordmark and grows with the photo circle */}
+        <div className="zoom__lens" aria-hidden="true">
+          <i className="zoom__dial" />
         </div>
 
         <h1 className="zoom__word zoom__word--out" aria-label="Burger Lab">
@@ -75,6 +84,19 @@ export default function Hero() {
               Order Steak Inside
             </Link>
           </div>
+        </div>
+
+        <div className="zoom__badge" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs>
+              <path id="zoom-badge-path" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" />
+            </defs>
+            <circle cx="60" cy="60" r="60" className="zoom__badge-bg" />
+            <text className="zoom__badge-text">
+              <textPath href="#zoom-badge-path" textLength="276" lengthAdjust="spacing">THE ONE EVERYONE ORDERS · STEAK INSIDE ·</textPath>
+            </text>
+            <path d="M44 44 L76 76 M76 52 V76 H52" className="zoom__badge-arrow" />
+          </svg>
         </div>
 
         <div className="zoom__meta container">
