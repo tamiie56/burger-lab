@@ -1031,9 +1031,7 @@ html:not(.ready) .page-hero__disc, html:not(.ready) .page-hero__lead { animation
 .ruler {
   position: absolute; left: 0; top: 0; bottom: 0; width: 18px; z-index: 2; pointer-events: none;
   opacity: calc(1 - var(--zoom, 0) * 4);
-  background:
-    repeating-linear-gradient(to bottom, rgba(247, 242, 234, 0.8) 0 1px, transparent 1px 84px) left / 18px 100% no-repeat,
-    repeating-linear-gradient(to bottom, rgba(247, 242, 234, 0.45) 0 1px, transparent 1px 14px) left / 9px 100% no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='84'%3E%3Cg fill='%23f7f2ea'%3E%3Crect width='18' height='1' opacity='.8'/%3E%3Crect y='14' width='9' height='1' opacity='.45'/%3E%3Crect y='28' width='9' height='1' opacity='.45'/%3E%3Crect y='42' width='9' height='1' opacity='.45'/%3E%3Crect y='56' width='9' height='1' opacity='.45'/%3E%3Crect y='70' width='9' height='1' opacity='.45'/%3E%3C/g%3E%3C/svg%3E") left top / 18px 84px repeat-y;
   animation: ruler-in 1.6s var(--ease-io) 0.4s both;
 }
 @keyframes ruler-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
@@ -1087,7 +1085,7 @@ html:not(.ready) .page-hero__disc, html:not(.ready) .page-hero__lead { animation
 
 /* ---------- Cards, menu ---------- */
 .mcard__media { border-radius: 20px; box-shadow: 0 24px 60px -34px rgba(14, 11, 10, 0.5); }
-.mcard__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(14, 11, 10, 0.4)); opacity: 0; transition: opacity 0.5s; pointer-events: none; }
+.mcard__media::after { content: ''; position: absolute; inset: 0; background: rgba(14, 11, 10, 0.28); opacity: 0; transition: opacity 0.5s; pointer-events: none; }
 .mcard:hover .mcard__media::after { opacity: 1; }
 .sticker { transform: none; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
 .menu-bar { border-bottom-width: 1px; background: rgba(247, 242, 234, 0.92); backdrop-filter: blur(12px); }
@@ -1112,9 +1110,7 @@ html:not(.ready) .page-hero__disc, html:not(.ready) .page-hero__lead { animation
   content: '';
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(90deg, rgba(14, 11, 10, 0.84), rgba(14, 11, 10, 0.5) 60%, rgba(193, 35, 42, 0.4)),
-    linear-gradient(180deg, rgba(14, 11, 10, 0.55), transparent 35%, rgba(14, 11, 10, 0.55));
+  background: rgba(14, 11, 10, 0.62);
 }
 @keyframes drift { from { transform: scale(1.06) translate3d(0, 0, 0); } to { transform: scale(1.2) translate3d(-2.5%, -2%, 0); } }
 .page-hero__inner { grid-template-columns: minmax(0, 1fr); }
@@ -1127,46 +1123,101 @@ html:not(.ready) .page-hero__disc, html:not(.ready) .page-hero__lead { animation
 .value { position: relative; }
 .value__n { display: block; margin-bottom: 18px; font-family: var(--serif); font-style: italic; font-size: 44px; line-height: 1; color: var(--accent); }
 
-/* ---------- Footer: burning wordmark ---------- */
+/* ---------- Footer: burning wordmark (solid colours only) ---------- */
 .fire-defs { position: absolute; width: 0; height: 0; }
 .footer__fire { position: relative; }
 .footer__mark {
   position: relative;
   z-index: 1;
-  padding-top: 0.32em;
-  filter: url(#flame) drop-shadow(0 0 22px rgba(255, 90, 30, 0.45));
-  animation: glow 1.7s ease-in-out infinite alternate;
+  padding-top: 0.5em;
+  filter: url(#flame);
 }
 .footer__mark span {
-  background: linear-gradient(to bottom, #ffe27a 0%, #ffa11f 20%, #ff5a1f 45%, var(--mustard) 70%, #6e0a10 100%);
-  background-size: 100% 260%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  animation: flame 2.6s ease-in-out infinite alternate;
-  animation-delay: calc(var(--i) * -0.41s);
+  position: relative;
+  isolation: isolate;
+  color: #ffc42e;
+  -webkit-text-fill-color: #ffc42e;
+  text-shadow:
+    0 0 3px #fff0a0,
+    0 0 14px #ffb02e,
+    0 -4px 26px #ff7a1a,
+    0 -10px 46px #e8421a,
+    0 -18px 74px rgba(193, 35, 42, 0.85);
+  animation: fire-color 1.6s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.37s);
   filter: brightness(calc(1 + var(--lift) * 0.55));
   transition: transform 0.7s var(--ease), filter 0.4s;
 }
-@keyframes flame { from { background-position: 50% 0%; } to { background-position: 50% 100%; } }
-@keyframes glow {
-  from { filter: url(#flame) drop-shadow(0 0 14px rgba(255, 90, 30, 0.35)); }
-  to { filter: url(#flame) drop-shadow(0 0 34px rgba(255, 120, 30, 0.7)); }
+/* flame tongues: an orange copy of the letter that licks upward behind it */
+.footer__mark span::before {
+  content: attr(data-c);
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  color: #ff6a1a;
+  -webkit-text-fill-color: #ff6a1a;
+  text-shadow: none;
+  filter: blur(0.045em);
+  transform-origin: 50% 100%;
+  animation: lick 0.85s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.23s);
+}
+/* dark shadow falling to the lower right, like the reference */
+.footer__mark span::after {
+  content: attr(data-c);
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -2;
+  color: rgba(0, 0, 0, 0.7);
+  -webkit-text-fill-color: rgba(0, 0, 0, 0.7);
+  text-shadow: none;
+  filter: blur(0.03em);
+  transform: translate(0.05em, 0.15em);
+}
+@keyframes fire-color {
+  0% { color: #ffd23a; -webkit-text-fill-color: #ffd23a; }
+  50% { color: #ffb320; -webkit-text-fill-color: #ffb320; }
+  100% { color: #ffc72f; -webkit-text-fill-color: #ffc72f; }
+}
+@keyframes lick {
+  from { transform: scale(1.02, 1.06) translateY(-1%); opacity: 0.85; }
+  to { transform: scale(1.06, 1.2) translateY(-5%); opacity: 1; }
 }
 .fire-glow {
   position: absolute;
-  left: 4%;
-  right: 4%;
-  bottom: 12%;
-  height: 70%;
-  background: radial-gradient(ellipse at 50% 100%, rgba(255, 100, 30, 0.45), rgba(193, 35, 42, 0.18) 45%, transparent 70%);
-  filter: blur(26px);
+  left: 8%;
+  right: 8%;
+  bottom: 10%;
+  height: 60%;
+  border-radius: 50%;
+  background: rgba(255, 90, 30, 0.3);
+  filter: blur(46px);
   transform-origin: 50% 100%;
   animation: flicker 1.3s ease-in-out infinite alternate;
   pointer-events: none;
 }
 @keyframes flicker { from { opacity: 0.55; transform: scaleY(0.85); } to { opacity: 1; transform: scaleY(1.1); } }
+.smoke { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; }
+.smoke span {
+  position: absolute;
+  bottom: 52%;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  margin-left: calc(var(--s) / -2);
+  border-radius: 50%;
+  background: rgba(255, 236, 220, 0.16);
+  filter: blur(16px);
+  opacity: 0;
+  animation: smoke var(--d) ease-out var(--delay) infinite;
+}
+@keyframes smoke {
+  0% { transform: translate3d(0, 0, 0) scale(0.5); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate3d(var(--dx), -220px, 0) scale(1.8); opacity: 0; }
+}
 .embers { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; }
 .embers span {
   position: absolute;
@@ -1185,7 +1236,9 @@ html:not(.ready) .page-hero__disc, html:not(.ready) .page-hero__lead { animation
   100% { transform: translate3d(calc(var(--s) * 4), -260px, 0) scale(0.2); opacity: 0; }
 }
 @media (max-width: 699px) {
-  .footer__mark { filter: drop-shadow(0 0 16px rgba(255, 90, 30, 0.5)); animation: none; }
+  .footer__mark { filter: none; }
+  .footer__mark span::before { animation: none; }
+  .smoke { display: none; }
 }
 .footer__cta h2 { line-height: 0.9; }
 .footer__grid h4 { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700; }
@@ -1193,6 +1246,6 @@ html:not(.ready) .page-hero__disc, html:not(.ready) .page-hero__lead { animation
 @media (prefers-reduced-motion: reduce) {
   .badge__ring, .marquee__track, .label::before, .ruler, main > *, .page-hero__bg > * { animation: none !important; }
   .about-story__photo img { transform: none; }
-  .footer__mark, .footer__mark span, .fire-glow, .embers span { animation: none !important; filter: none !important; }
-  .embers { display: none; }
+  .footer__mark, .footer__mark span, .footer__mark span::before, .fire-glow, .embers span, .smoke span { animation: none !important; filter: none !important; }
+  .embers, .smoke { display: none; }
 }

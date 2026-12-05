@@ -10,6 +10,12 @@ const EMBERS = [
   [85, 6, 5.2, 2.8], [93, 4, 4.0, 0.9],
 ]
 
+// [x%, size px, duration s, delay s, drift px]
+const SMOKE = [
+  [14, 90, 7, 0, -30], [28, 120, 8.5, 2.4, 40], [42, 100, 7.5, 4.1, -20], [55, 130, 9, 1.2, 30],
+  [68, 95, 7.8, 5.3, -40], [80, 115, 8.2, 3.2, 25], [90, 85, 7.2, 6.1, -15],
+]
+
 export default function Footer() {
   const status = useOpenStatus()
   const markRef = useRef(null)
@@ -119,6 +125,11 @@ export default function Footer() {
           </filter>
         </svg>
         <div className="fire-glow" />
+        <div className="smoke">
+          {SMOKE.map(([x, s, d, delay, dx], i) => (
+            <span key={i} style={{ '--x': `${x}%`, '--s': `${s}px`, '--d': `${d}s`, '--delay': `-${delay}s`, '--dx': `${dx}px` }} />
+          ))}
+        </div>
         <div className="embers">
           {EMBERS.map(([x, s, d, delay], i) => (
             <span key={i} style={{ '--x': `${x}%`, '--s': `${s}px`, '--d': `${d}s`, '--delay': `-${delay}s` }} />
@@ -126,7 +137,7 @@ export default function Footer() {
         </div>
         <div ref={markRef} className="footer__mark">
           {[...'Burger Lab'].map((ch, i) => (
-            <span key={i} style={{ '--i': i }}>{ch === ' ' ? ' ' : ch}</span>
+            <span key={i} data-c={ch === ' ' ? '\u00a0' : ch} style={{ '--i': i }}>{ch === ' ' ? '\u00a0' : ch}</span>
           ))}
         </div>
       </div>
