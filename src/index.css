@@ -299,61 +299,14 @@ ul { margin: 0; padding: 0; list-style: none; }
 .zoom {
   --zoom: 0;
   --cap: 0;
-  --r0: clamp(96px, 19vmin, 230px);
+  --r0: clamp(110px, 22vmin, 260px);
   --cy: 52%;
   --s: 0.5;
-  --k: 8;
   position: relative;
   height: 280vh;
   background: var(--mustard);
 }
 .zoom__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-/* microscope lens: a white rim and a ring of dial ticks around the photo circle.
-   Scaled with transform so it follows the clip-path circle exactly. */
-.zoom__lens {
-  position: absolute;
-  left: 50%;
-  top: var(--cy);
-  width: calc(var(--r0) * 2);
-  height: calc(var(--r0) * 2);
-  border-radius: 50%;
-  box-shadow: 0 0 0 5px var(--paper);
-  transform: translate(-50%, -50%) scale(calc(var(--load) + var(--zoom) * var(--k)));
-  opacity: calc(1 - var(--zoom) * 6);
-  animation: open-disc 1.3s var(--ease-io) 0.6s forwards;
-  pointer-events: none;
-}
-.zoom__dial {
-  position: absolute;
-  inset: -17%;
-  border-radius: 50%;
-  background: repeating-conic-gradient(from -0.4deg, var(--paper) 0 0.8deg, transparent 0.8deg 7.5deg);
-  -webkit-mask: radial-gradient(circle closest-side, transparent 0 80%, #000 81% 89%, transparent 90%);
-  mask: radial-gradient(circle closest-side, transparent 0 80%, #000 81% 89%, transparent 90%);
-  animation: dial-spin 60s linear infinite;
-}
-@keyframes dial-spin { to { rotate: 360deg; } }
-
-/* round "Steak Inside" sticker pinned to the circle */
-.zoom__badge {
-  --d: clamp(96px, 9vw, 132px);
-  position: absolute;
-  left: calc(50% + var(--r0) * 0.7 - var(--d) / 2);
-  top: calc(var(--cy) - var(--r0) * 0.98 - var(--d) / 2);
-  width: var(--d);
-  height: var(--d);
-  rotate: 14deg;
-  color: var(--paper);
-  opacity: calc(1 - var(--zoom) * 6);
-  pointer-events: none;
-  animation: badge-in 0.9s var(--ease) 1.5s both;
-}
-.zoom__badge svg { display: block; width: 100%; height: 100%; animation: dial-spin 28s linear infinite; }
-.zoom__badge-bg { fill: var(--char); }
-.zoom__badge-text { font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; fill: currentColor; }
-.zoom__badge-arrow { fill: none; stroke: var(--paper); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
-@keyframes badge-in { from { opacity: 0; scale: 0.4; } }
-
 .zoom__word {
   position: absolute;
   inset: 0;
@@ -429,6 +382,18 @@ ul { margin: 0; padding: 0; list-style: none; }
 .zoom__meta-right .btn { flex: none; }
 @keyframes fade-in { from { opacity: 0; transform: translateY(14px); } }
 
+.zoom__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 84px;
+  transform: translateX(-50%);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--paper);
+  opacity: calc(1 - var(--zoom) * 5);
+}
 .zoom__hint {
   position: absolute;
   left: 50%;
@@ -444,7 +409,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 @keyframes drip { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
 
 @media (max-width: 899px) {
-  .zoom__hint { display: none; }
+  .zoom__hint, .zoom__scroll { display: none; }
 }
 @media (max-width: 699px) {
   .zoom { --cy: 47%; }
@@ -1000,8 +965,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }
-  .zoom__media, .zoom__lens { --load: 1; animation: none; }
-  .zoom__badge svg, .zoom__dial { animation: none; }
+  .zoom__media { --load: 1; animation: none; }
   .reveal { opacity: 1; transform: none; clip-path: none; }
   .footer__mark span { transform: none; }
 }

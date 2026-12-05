@@ -27,13 +27,12 @@ export default function Hero() {
     const vh = window.innerHeight
     const vmin = Math.min(vw, vh)
     const vmax = Math.max(vw, vh)
-    const r0 = Math.min(230, Math.max(96, vmin * 0.19))
+    const r0 = Math.min(260, Math.max(110, vmin * 0.22)) // keep in sync with --r0 in the css
     const R = r0 + zoom * vmax * 0.8 // same radius the CSS clip-path uses
     const sCircle = (1.2 * 2 * R) / vmin
     const th = ((1 - zoom) * 6 * Math.PI) / 180 // photo tilt
     const sScreen = (Math.cos(th) + (vmax / vmin) * Math.sin(th)) * 1.01 + 0.06 * (1 - zoom) // + room for the small vertical offset
     el.style.setProperty('--s', Math.min(sCircle, sScreen).toFixed(4))
-    el.style.setProperty('--k', ((vmax * 0.8) / r0).toFixed(3))
     setCaptionOn(cap > 0.4)
   })
 
@@ -41,11 +40,6 @@ export default function Hero() {
   return (
     <section className="zoom" ref={ref}>
       <div className="zoom__pin">
-        {/* microscope-lens rim + dial ticks: sits behind the wordmark and grows with the photo circle */}
-        <div className="zoom__lens" aria-hidden="true">
-          <i className="zoom__dial" />
-        </div>
-
         <h1 className="zoom__word zoom__word--out" aria-label="Burger Lab">
           {WORD.map((w) => (
             <span key={w} className="zoom__line" aria-hidden="true">
@@ -86,19 +80,6 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="zoom__badge" aria-hidden="true">
-          <svg viewBox="0 0 120 120">
-            <defs>
-              <path id="zoom-badge-path" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" />
-            </defs>
-            <circle cx="60" cy="60" r="60" className="zoom__badge-bg" />
-            <text className="zoom__badge-text">
-              <textPath href="#zoom-badge-path" textLength="276" lengthAdjust="spacing">THE ONE EVERYONE ORDERS · STEAK INSIDE ·</textPath>
-            </text>
-            <path d="M44 44 L76 76 M76 52 V76 H52" className="zoom__badge-arrow" />
-          </svg>
-        </div>
-
         <div className="zoom__meta container">
           <p>Messy burgers on Bashundhara Road, next to Jamuna Future Park.</p>
           <div className="zoom__meta-right">
@@ -107,6 +88,7 @@ export default function Hero() {
           </div>
         </div>
 
+        <span className="zoom__scroll" aria-hidden="true">Scroll</span>
         <div className="zoom__hint" aria-hidden="true"><span /></div>
       </div>
     </section>
