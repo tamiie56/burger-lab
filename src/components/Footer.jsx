@@ -57,8 +57,15 @@ export default function Footer() {
       </div>
 
       <div className="container footer__bottom">
-        <span>© {new Date().getFullYear()} Burger Lab, Bashundhara</span>
-        <span>Messy by design.</span>
+        <span className="footer__legal">
+          <a href="https://regantify.com/legal/privacy" target="_blank" rel="noreferrer">Privacy Policy</a>
+          <span aria-hidden="true">/</span>
+          <a href="https://regantify.com/legal/terms" target="_blank" rel="noreferrer">Terms &amp; Condition</a>
+        </span>
+        <span className="footer__copy">© {new Date().getFullYear()} Reserved by Burger Lab.</span>
+        <span className="footer__credit">
+          System Design &amp; Developed By : <a href="https://regantoitsolution.com/" target="_blank" rel="noreferrer">Reganto IT Solution</a>
+        </span>
       </div>
     </footer>
   )
