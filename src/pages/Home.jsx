@@ -9,14 +9,7 @@ import Location from '../components/Location.jsx'
 import ItemModal from '../components/ItemModal.jsx'
 import { useMenu } from '../hooks/useMenu.js'
 
-const tape = [
-  'Grilled to order',
-  'Sauce level: maximum',
-  'Volcano sauce, handle with care',
-  'Messy by design',
-  'Specimen 001: Steak Inside',
-  'Wrapped in foil',
-]
+const tape = ['Grilled to order', 'Sauce, generously', 'Volcano sauce', 'Messy by design', 'Steak Inside', 'Wrapped in foil']
 
 export default function Home() {
   const { data, loading } = useMenu()

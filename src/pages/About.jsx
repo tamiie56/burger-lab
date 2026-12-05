@@ -20,7 +20,7 @@ export default function About() {
 
   return (
     <>
-      <PageHero eyebrow="About the lab" title="Small shop. Big burgers." image={photos.about[1]}>
+      <PageHero eyebrow="About" title="Small shop. Big burgers." image={photos.about[1]}>
         A burger shop on Bashundhara Road, right next to Jamuna Future Park.
       </PageHero>
 
@@ -31,7 +31,7 @@ export default function About() {
             text="Burger Lab started as a small counter for students from the nearby universities. It stayed small. The burgers didn't."
           />
           <div className="about-story__row">
-            <Reveal className="about-story__photo">
+            <Reveal className="about-story__photo mask">
               <Img src={photos.about[0]} alt="A Burger Lab burger with fries" />
             </Reveal>
             <div className="about-story__text">
@@ -59,7 +59,7 @@ export default function About() {
         <div className="container values">
           {values.map(([t, d], n) => (
             <div key={t} className="value">
-              <span className="lab-tag">Protocol {String(n + 1).padStart(2, '0')}</span>
+              <span className="value__n">{String(n + 1).padStart(2, '0')}</span>
               <h3>{t}</h3>
               <p>{d}</p>
             </div>

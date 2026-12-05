@@ -1,35 +1,26 @@
 import Reveal from './Reveal.jsx'
-import { BeakerIcon, FlameIcon, FlaskIcon, FoilIcon } from './LabDeco.jsx'
 
 const steps = [
-  [BeakerIcon, 'Pick your specimen', 'Choose a burger from the catalogue. Nine formulas, one clear favourite.'],
-  [FlaskIcon, 'Add reagents', 'Extra cheese, extra patty, extra volcano sauce. Tune the formula to taste.'],
-  [FlameIcon, 'Grilled to order', 'Nothing waits under a lamp. Your burger hits the grill after you order.'],
-  [FoilIcon, 'Sealed in foil', 'Wrapped tight, handed over hot. Pickup or delivery, confirmed on WhatsApp.'],
+  ['Pick', "Nine burgers, one clear favourite. Start with the Steak Inside if you can't decide."],
+  ['Tune it', 'Extra cheese, a second patty, more volcano sauce. Build it the way you like it.'],
+  ['Grilled to order', 'Nothing waits under a lamp. Your burger goes on the grill after you order.'],
+  ['Wrapped in foil', 'Handed over hot and sealed tight. Pickup or delivery, confirmed on WhatsApp.'],
 ]
 
-// "How the experiment works": a four-step protocol
 export default function Method() {
   return (
     <section className="method" id="method">
       <div className="container">
-        <div className="method__head">
-          <Reveal>
-            <span className="lab-tag">Protocol</span>
-            <h2 className="h2 method__title">The method</h2>
-          </Reveal>
-          <p>Four steps from empty stomach to messy hands. No lab coat required.</p>
-        </div>
-
+        <Reveal className="method__head">
+          <span className="label">The process</span>
+          <h2 className="h2">Four steps. <em>Zero neat.</em></h2>
+        </Reveal>
         <ol className="method__grid">
-          {steps.map(([Icon, title, text], n) => (
-            <Reveal as="li" key={title} delay={n * 90}>
-              <div className="mstep corners">
-                <span className="mstep__n">{String(n + 1).padStart(2, '0')}</span>
-                <Icon className="mstep__icon" />
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </div>
+          {steps.map(([t, d], n) => (
+            <Reveal as="li" key={t} delay={n * 110} className="step">
+              <span className="step__n">{String(n + 1).padStart(2, '0')}</span>
+              <h3>{t}</h3>
+              <p>{d}</p>
             </Reveal>
           ))}
         </ol>

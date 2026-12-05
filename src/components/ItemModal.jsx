@@ -44,14 +44,13 @@ export default function ItemModal({ item, addons = [], onClose }) {
         <div className="modal__media"><Img src={item.image} alt={item.name} /></div>
         <div className="modal__body">
           {item.badge && <span className="eyebrow">{item.badge}</span>}
-          <p className="modal__spec">Specimen ID · {item.id.toUpperCase()}</p>
           <h2>{item.name}</h2>
           <Spice level={item.spicy} />
           <p className="modal__desc">{item.description}</p>
 
           {item.addons && addons.length > 0 && (
             <fieldset className="addons">
-              <legend>Add reagents <span className="muted">Optional</span></legend>
+              <legend>Add extras <span className="muted">Optional</span></legend>
               {addons.map((a) => (
                 <label key={a.id} className="addon">
                   <input

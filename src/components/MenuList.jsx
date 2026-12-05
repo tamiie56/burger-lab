@@ -4,7 +4,6 @@ import { taka } from '../utils/format.js'
 import { Spice } from './MenuCard.jsx'
 import Img from './Img.jsx'
 import Reveal from './Reveal.jsx'
-import { ElementTile } from './LabDeco.jsx'
 
 // Burgers as a big type list. On devices with a mouse, a photo of the
 // hovered burger follows the cursor.
@@ -39,11 +38,11 @@ export default function MenuList({ items, loading, onSelect }) {
       <div className="container">
         <div className="mlist__head">
           <div>
-            <span className="lab-tag">Lab catalogue · {items.length || 9} formulas</span>
-            <Reveal as="h2" className="mask">The experiments</Reveal>
+            <span className="label">The menu</span>
+            <Reveal as="h2" className="mask">The <em>burgers</em></Reveal>
           </div>
           <p>
-            Nine tested formulas, from the plain Old School to the Radiation Hybrid.
+            Nine of them, from the plain Old School to the Radiation Hybrid.
             Tap one to add it to your order.
           </p>
         </div>
@@ -59,7 +58,7 @@ export default function MenuList({ items, loading, onSelect }) {
                 onFocus={() => setHovered(null)}
                 onClick={() => onSelect(item)}
               >
-                <ElementTile name={item.name} n={idx + 1} />
+                <span className="mlist__idx">{String(idx + 1).padStart(2, '0')}</span>
                 <span className="mlist__thumb"><Img src={item.image} alt="" /></span>
                 <span className="mlist__name">{item.name}</span>
                 <span className="mlist__desc">
@@ -75,7 +74,7 @@ export default function MenuList({ items, loading, onSelect }) {
 
         <div className="mlist__foot">
           <Link to="/menu" className="btn btn--mustard btn--lg">See the full menu</Link>
-          <span>Side reactions, shakes and reagents (add-ons) are on the menu page.</span>
+          <span>Sides, shakes and add-ons are on the menu page.</span>
         </div>
       </div>
 

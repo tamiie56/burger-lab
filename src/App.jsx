@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
 import { useRouter } from './router.jsx'
 import { useCart } from './context/CartContext.jsx'
+import Preloader from './components/Preloader.jsx'
+import { useGlobalFx } from './hooks/useGlobalFx.js'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
 import CartDrawer from './components/CartDrawer.jsx'
@@ -23,6 +25,7 @@ const routes = {
 export default function App() {
   const { path } = useRouter()
   const { toast } = useCart()
+  useGlobalFx()
   const Page = routes[path.replace(/\/+$/, '') || '/'] || NotFound
 
   useEffect(() => {
@@ -31,6 +34,8 @@ export default function App() {
 
   return (
     <>
+      <Preloader />
+      <div className="progress" aria-hidden="true" />
       <Navbar />
       <main><Page key={path} /></main>
       <Footer />
