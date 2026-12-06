@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { db, supabaseEnabled } from '../lib/supabase.js'
+import { publicGet } from '../lib/backend.js'
 
 let cache = null
 
@@ -11,37 +11,13 @@ const fromJson = () =>
     return r.json()
   })
 
-// Menu comes from Supabase when it is configured; otherwise (or if it fails) from /data/menu.json.
+// Menu comes from the database (/api/public) and falls back to /data/menu.json if that is unavailable.
 async function loadMenu() {
-  if (supabaseEnabled) {
-    try {
-      const [categories, addons, items] = await Promise.all([
-        db.select('categories', 'select=id,name&order=sort.asc,name.asc'),
-        db.select('addons', 'select=id,name,price&active=eq.true&order=sort.asc,name.asc'),
-        db.select('menu_items', 'select=*&available=eq.true&order=sort.asc,name.asc'),
-      ])
-      if (items && items.length) {
-        return {
-          categories,
-          addons,
-          items: items.map((r) => ({
-            id: r.id,
-            name: r.name,
-            category: r.category,
-            description: r.description || '',
-            price: Number(r.price),
-            priceVerified: r.price_verified,
-            image: r.image || '',
-            badge: r.badge || null,
-            spicy: r.spicy || 0,
-            popular: !!r.popular,
-            addons: !!r.addons,
-          })),
-        }
-      }
-    } catch (e) {
-      console.warn('Supabase menu failed, using menu.json', e)
-    }
+  try {
+    const data = await publicGet('menu')
+    if (data.items && data.items.length) return data
+  } catch (e) {
+    console.warn('API menu failed, using menu.json', e)
   }
   return fromJson()
 }

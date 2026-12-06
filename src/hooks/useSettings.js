@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { info } from '../data/info.js'
-import { db, supabaseEnabled } from '../lib/supabase.js'
+import { publicGet } from '../lib/backend.js'
 
 const defaults = { deliveryFee: info.deliveryFee, whatsapp: info.whatsapp, acceptingOrders: true }
 let cache = null
@@ -12,16 +12,11 @@ export function useSettings() {
   const [s, setS] = useState(cache || defaults)
 
   useEffect(() => {
-    if (cache || !supabaseEnabled) return
+    if (cache) return
     let alive = true
-    db.select('settings', 'select=key,value')
-      .then((rows) => {
-        const m = Object.fromEntries((rows || []).map((r) => [r.key, r.value]))
-        cache = {
-          deliveryFee: m.delivery_fee !== undefined && m.delivery_fee !== '' ? Number(m.delivery_fee) : defaults.deliveryFee,
-          whatsapp: m.whatsapp || defaults.whatsapp,
-          acceptingOrders: m.accepting_orders !== 'false',
-        }
+    publicGet('settings')
+      .then((d) => {
+        cache = { ...defaults, ...d }
         if (alive) setS(cache)
       })
       .catch(() => {})

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { db, enc } from '../lib/supabase.js'
+import { admin } from '../lib/backend.js'
 import { taka } from '../utils/format.js'
 
 const STATUSES = ['new', 'confirmed', 'preparing', 'ready', 'delivered', 'cancelled']
@@ -14,7 +14,7 @@ export default function Orders() {
   const [error, setError] = useState('')
 
   const load = useCallback(() => {
-    db.select('orders', 'select=*&order=created_at.desc&limit=200', true)
+    admin('orders.list')
       .then((r) => { setRows(r || []); setError('') })
       .catch((e) => setError(e.message))
   }, [])
@@ -28,7 +28,7 @@ export default function Orders() {
   const setStatus = async (id, status) => {
     setRows((r) => r.map((o) => (o.id === id ? { ...o, status } : o)))
     try {
-      await db.update('orders', `id=eq.${enc(id)}`, { status })
+      await admin('orders.status', { id, status })
     } catch (e) {
       setError(e.message)
       load()
@@ -38,7 +38,7 @@ export default function Orders() {
   const remove = async (id) => {
     if (!window.confirm(`Delete order ${id}?`)) return
     try {
-      await db.remove('orders', `id=eq.${enc(id)}`)
+      await admin('orders.delete', { id })
       setRows((r) => r.filter((o) => o.id !== id))
     } catch (e) {
       setError(e.message)

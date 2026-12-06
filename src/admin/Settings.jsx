@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { db } from '../lib/supabase.js'
+import { admin } from '../lib/backend.js'
 import { resetSettingsCache } from '../hooks/useSettings.js'
 
 export default function Settings() {
@@ -8,9 +8,8 @@ export default function Settings() {
   const [error, setError] = useState('')
 
   useEffect(() => {
-    db.select('settings', 'select=key,value', true)
-      .then((rows) => {
-        const m = Object.fromEntries((rows || []).map((r) => [r.key, r.value]))
+    admin('settings.get')
+      .then((m) => {
         setF({
           delivery_fee: m.delivery_fee ?? '60',
           whatsapp: m.whatsapp ?? '',
@@ -25,11 +24,7 @@ export default function Settings() {
     setMsg('')
     setError('')
     try {
-      await db.upsert('settings', [
-        { key: 'delivery_fee', value: String(Number(f.delivery_fee) || 0) },
-        { key: 'whatsapp', value: f.whatsapp.replace(/[^\d]/g, '') },
-        { key: 'accepting_orders', value: String(f.accepting_orders) },
-      ])
+      await admin('settings.save', { values: { delivery_fee: f.delivery_fee, whatsapp: f.whatsapp, accepting_orders: f.accepting_orders } })
       resetSettingsCache()
       setMsg('Saved')
     } catch (err) {

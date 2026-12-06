@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { db, enc } from '../lib/supabase.js'
+import { admin } from '../lib/backend.js'
 
 const when = (iso) =>
   new Date(iso).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true })
@@ -9,7 +9,7 @@ export default function Messages() {
   const [error, setError] = useState('')
 
   const load = useCallback(() => {
-    db.select('messages', 'select=*&order=created_at.desc&limit=200', true)
+    admin('messages.list')
       .then((r) => { setRows(r || []); setError('') })
       .catch((e) => setError(e.message))
   }, [])
@@ -17,12 +17,12 @@ export default function Messages() {
 
   const toggle = async (m) => {
     setRows((r) => r.map((x) => (x.id === m.id ? { ...x, is_read: !m.is_read } : x)))
-    try { await db.update('messages', `id=eq.${enc(m.id)}`, { is_read: !m.is_read }) } catch (e) { setError(e.message); load() }
+    try { await admin('messages.read', { id: m.id, is_read: !m.is_read }) } catch (e) { setError(e.message); load() }
   }
   const remove = async (m) => {
     if (!window.confirm('Delete this message?')) return
     try {
-      await db.remove('messages', `id=eq.${enc(m.id)}`)
+      await admin('messages.delete', { id: m.id })
       setRows((r) => r.filter((x) => x.id !== m.id))
     } catch (e) { setError(e.message) }
   }

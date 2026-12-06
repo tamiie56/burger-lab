@@ -39,14 +39,19 @@ src/index.css           all styles (design tokens in :root)
 ```
 
 
-## Supabase + admin panel
+## Database + admin panel (Vercel + Neon)
 
-1. **Supabase** > SQL Editor: run `supabase/schema.sql`, then `supabase/seed.sql` (loads the current menu).
-2. **Authentication > Users > Add user**: create your admin email + password (tick "Auto confirm").
-3. SQL Editor: `insert into admins (email) values ('your@email.com');`
-4. **Project Settings > API**: copy the Project URL and the `anon` public key.
-5. Local: copy `.env.example` to `.env` and fill both values. Vercel: add the same two variables under Settings > Environment Variables, then redeploy.
-6. Open `/admin`, sign in. You can manage orders, the menu (with photo upload), categories, add-ons, contact messages, delivery fee, WhatsApp number and an orders on/off switch.
+Everything runs on Vercel: the site, the `/api` functions and the database.
 
-Orders and contact messages are still sent on WhatsApp as before; a copy is saved to the database too.
-If the two variables are missing the site keeps working from `public/data/menu.json`.
+1. Deploy the repo on Vercel (Framework: Vite).
+2. Vercel project > **Storage** > Create **Neon** (Postgres) > connect to the project. This adds `DATABASE_URL`.
+3. Vercel project > **Storage** > Create **Blob** > connect to the project (adds `BLOB_READ_WRITE_TOKEN`, needed only for photo upload).
+4. Settings > **Environment Variables**, add `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_SECRET` (see `.env.example`).
+5. Redeploy. The tables are created automatically on the first request, and the starter menu is loaded from `api/_lib/seed.js`.
+6. Open `/admin` and sign in with `ADMIN_EMAIL` / `ADMIN_PASSWORD`.
+
+The admin manages orders, the menu (with photo upload), categories, add-ons, contact messages, delivery fee, WhatsApp number and an orders on/off switch.
+Orders and contact messages still go out on WhatsApp as before; a copy is saved to the database too.
+If the API is unreachable the site falls back to `public/data/menu.json`.
+
+Local testing: `npm run dev` runs only the site. To test `/api` and `/admin` locally use `npx vercel dev` (after `vercel link` and `vercel env pull`).

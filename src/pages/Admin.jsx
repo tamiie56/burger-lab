@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { supabaseEnabled, signIn, signOut, getSessionEmail, db } from '../lib/supabase.js'
+import { signIn, signOut, getSessionEmail, admin } from '../lib/backend.js'
 import '../admin/admin.css'
 import Dashboard from '../admin/Dashboard.jsx'
 import Orders from '../admin/Orders.jsx'
@@ -65,36 +65,31 @@ export default function Admin() {
   useEffect(() => {
     if (!email) { setOk(null); return }
     let alive = true
-    db.rpc('is_admin')
-      .then((v) => alive && setOk(v === true))
-      .catch(() => {
+    admin('me')
+      .then(() => alive && setOk(true))
+      .catch((e) => {
         if (!alive) return
-        signOut()
-        setEmail(null)
+        if (e.status === 401) { signOut(); setEmail(null) } else setOk(e)
       })
     return () => { alive = false }
   }, [email])
 
+  useEffect(() => {
+    const out = () => { setEmail(null); setOk(null) }
+    window.addEventListener('bl-auth-expired', out)
+    return () => window.removeEventListener('bl-auth-expired', out)
+  }, [])
+
   const logout = () => { signOut(); setEmail(null); setOk(null) }
 
-  if (!supabaseEnabled) {
-    return (
-      <div className="adm-center">
-        <div className="adm-card adm-login">
-          <h1>Supabase is not connected</h1>
-          <p>Add <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code> in your environment variables, then redeploy. See README.</p>
-        </div>
-      </div>
-    )
-  }
   if (!email) return <Login onDone={setEmail} />
   if (ok === null) return <div className="adm-center"><p>Checking access...</p></div>
-  if (ok === false) {
+  if (ok instanceof Error) {
     return (
       <div className="adm-center">
         <div className="adm-card adm-login">
-          <h1>No admin access</h1>
-          <p><strong>{email}</strong> is not in the admins list. Add it with the SQL from the README, then sign in again.</p>
+          <h1>Admin is not available</h1>
+          <p>{ok.message}. If you are running <code>npm run dev</code>, the /api routes only work on Vercel or with <code>vercel dev</code>.</p>
           <button className="adm-btn" onClick={logout}>Sign out</button>
         </div>
       </div>

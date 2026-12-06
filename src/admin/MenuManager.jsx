@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { db, enc, uploadImage } from '../lib/supabase.js'
+import { admin, uploadImage } from '../lib/backend.js'
 import { resetMenuCache } from '../hooks/useMenu.js'
 import { taka } from '../utils/format.js'
 
@@ -37,7 +37,7 @@ function ItemForm({ item, isNew, categories, onClose, onSaved }) {
       const id = isNew ? slug(f.id || f.name) : f.id
       if (!id) throw new Error('Please enter a name')
       if (!f.category) throw new Error('Please choose a category')
-      await db.upsert('menu_items', [{
+      await admin('item.save', { item: {
         id,
         name: f.name.trim(),
         category: f.category,
@@ -51,7 +51,7 @@ function ItemForm({ item, isNew, categories, onClose, onSaved }) {
         addons: !!f.addons,
         available: !!f.available,
         sort: Math.round(Number(f.sort) || 0),
-      }])
+      } })
       onSaved()
     } catch (err) {
       setError(err.message)
@@ -106,12 +106,12 @@ function ItemForm({ item, isNew, categories, onClose, onSaved }) {
 }
 
 // Small editable list used for both categories and add-ons
-function SimpleList({ title, table, rows, withPrice, reload, onError }) {
+function SimpleList({ title, kind, rows, withPrice, reload, onError }) {
   const [draft, setDraft] = useState({ name: '', price: 0 })
 
   const saveRow = async (row) => {
     try {
-      await db.upsert(table, [row])
+      await admin(`${kind}.save`, { row })
       resetMenuCache()
       reload()
     } catch (e) { onError(e.message) }
@@ -128,7 +128,7 @@ function SimpleList({ title, table, rows, withPrice, reload, onError }) {
   const remove = async (r) => {
     if (!window.confirm(`Delete ${r.name}?`)) return
     try {
-      await db.remove(table, `id=eq.${enc(r.id)}`)
+      await admin(`${kind}.delete`, { id: r.id })
       resetMenuCache()
       reload()
     } catch (e) { onError(e.message) }
@@ -166,12 +166,8 @@ export default function MenuManager() {
   const [error, setError] = useState('')
 
   const load = useCallback(() => {
-    Promise.all([
-      db.select('menu_items', 'select=*&order=sort.asc,name.asc', true),
-      db.select('categories', 'select=*&order=sort.asc,name.asc', true),
-      db.select('addons', 'select=*&order=sort.asc,name.asc', true),
-    ])
-      .then(([i, c, a]) => { setItems(i || []); setCategories(c || []); setAddons(a || []); setError('') })
+    admin('menu.all')
+      .then((d) => { setItems(d.items || []); setCategories(d.categories || []); setAddons(d.addons || []); setError('') })
       .catch((e) => setError(e.message))
   }, [])
   useEffect(() => { load() }, [load])
@@ -179,14 +175,14 @@ export default function MenuManager() {
   const toggle = async (it) => {
     setItems((r) => r.map((x) => (x.id === it.id ? { ...x, available: !it.available } : x)))
     try {
-      await db.update('menu_items', `id=eq.${enc(it.id)}`, { available: !it.available })
+      await admin('item.available', { id: it.id, available: !it.available })
       resetMenuCache()
     } catch (e) { setError(e.message); load() }
   }
   const remove = async (it) => {
     if (!window.confirm(`Delete ${it.name}? Hide it instead if you only want it off the menu for now.`)) return
     try {
-      await db.remove('menu_items', `id=eq.${enc(it.id)}`)
+      await admin('item.delete', { id: it.id })
       resetMenuCache()
       load()
     } catch (e) { setError(e.message) }
@@ -223,8 +219,8 @@ export default function MenuManager() {
       </div>
 
       <div className="adm-grid2 adm-gap">
-        <SimpleList title="Categories" table="categories" rows={categories} reload={load} onError={setError} />
-        <SimpleList title="Add-ons" table="addons" rows={addons} withPrice reload={load} onError={setError} />
+        <SimpleList title="Categories" kind="category" rows={categories} reload={load} onError={setError} />
+        <SimpleList title="Add-ons" kind="addon" rows={addons} withPrice reload={load} onError={setError} />
       </div>
 
       {editing && (

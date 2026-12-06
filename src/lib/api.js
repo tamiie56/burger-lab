@@ -1,18 +1,16 @@
-import { db, supabaseEnabled } from './supabase.js'
+import { publicPost } from './backend.js'
 
-// Customer-side writes. They never block or break the WhatsApp flow: if Supabase is
+// Customer-side writes. They never block or break the WhatsApp flow: if the API is
 // missing or fails, the order still goes out on WhatsApp.
 export async function saveOrder(order) {
-  if (!supabaseEnabled) return
   try {
-    await db.insert('orders', {
+    await publicPost('order', {
       id: order.id,
-      status: 'new',
       type: order.type,
-      name: order.name.trim(),
-      phone: order.phone.trim(),
-      address: order.type === 'delivery' ? order.address.trim() : '',
-      note: order.note.trim(),
+      name: order.name,
+      phone: order.phone,
+      address: order.address,
+      note: order.note,
       items: order.lines.map((l) => ({
         name: l.name,
         qty: l.qty,
@@ -29,9 +27,8 @@ export async function saveOrder(order) {
 }
 
 export async function saveMessage(m) {
-  if (!supabaseEnabled) return
   try {
-    await db.insert('messages', { name: m.name.trim(), phone: m.phone.trim(), message: m.message.trim() })
+    await publicPost('message', { name: m.name, phone: m.phone, message: m.message })
   } catch (e) {
     console.warn('Message was not saved to the database', e)
   }
