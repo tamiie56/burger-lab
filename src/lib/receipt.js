@@ -89,8 +89,9 @@ async function drawReceipt(order) {
     ctx.drawImage(logo, PAD, 26, 60, 60)
     ctx.restore()
   }
-  text('BURGER LAB', PAD + 78, 54, { size: 30, weight: 700, color: '#ffffff' })
-  text('Order receipt', PAD + 78, 82, { size: 15, color: '#ffe3e1' })
+  text('BURGER LAB', PAD + 78, 50, { size: 30, weight: 700, color: '#ffffff' })
+  text(info.address, PAD + 78, 74, { size: 12.5, color: '#ffe3e1' })
+  text(info.phone, PAD + 78, 93, { size: 12.5, color: '#ffe3e1' })
 
   let y = 150
   text(order.id, PAD, y, { size: 24, weight: 700 })
@@ -99,7 +100,7 @@ async function drawReceipt(order) {
   })
   text(when, W - PAD, y, { size: 13, color: MUTE, align: 'right' })
   y += 24
-  text(order.type === 'pickup' ? 'PICKUP' : 'DELIVERY', PAD, y, { size: 13, weight: 700, color: RED })
+  text(`ORDER RECEIPT · ${order.type === 'pickup' ? 'PICKUP' : 'DELIVERY'}`, PAD, y, { size: 13, weight: 700, color: RED })
   y += 22
   divider(y)
 
@@ -161,13 +162,25 @@ async function drawReceipt(order) {
   // footer
   y += 30
   text('Thank you for ordering from Burger Lab!', W / 2, y, { size: 15, weight: 700, align: 'center' })
+
+  // highlighted note: how to cancel or change (solid colours)
   y += 24
-  text(`Track your order: ${window.location.origin}/track`, W / 2, y, { size: 12, color: MUTE, align: 'center' })
-  y += 20
-  text(`To cancel or change an order, call ${info.phone}`, W / 2, y, { size: 12, color: MUTE, align: 'center' })
-  y += 20
-  text(info.address, W / 2, y, { size: 12, color: MUTE, align: 'center' })
-  y += 36
+  const boxH = 62
+  ctx.fillStyle = '#fdeceb'
+  ctx.strokeStyle = RED
+  ctx.lineWidth = 1.5
+  ctx.beginPath()
+  ctx.moveTo(PAD + 10, y)
+  ctx.arcTo(W - PAD, y, W - PAD, y + boxH, 10)
+  ctx.arcTo(W - PAD, y + boxH, PAD, y + boxH, 10)
+  ctx.arcTo(PAD, y + boxH, PAD, y, 10)
+  ctx.arcTo(PAD, y, W - PAD, y, 10)
+  ctx.closePath()
+  ctx.fill()
+  ctx.stroke()
+  text('To cancel or change an order, please call', W / 2, y + 25, { size: 14, weight: 700, align: 'center' })
+  text(info.phone, W / 2, y + 48, { size: 19, weight: 700, color: RED, align: 'center' })
+  y += boxH + 36
 
   const out = document.createElement('canvas')
   out.width = W * SCALE
