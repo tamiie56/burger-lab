@@ -1,7 +1,8 @@
 // Public endpoints used by the website (no login).
 //   GET  /api/public?r=menu        menu for the site
 //   GET  /api/public?r=settings    delivery fee, WhatsApp number, orders on/off
-//   POST /api/public?r=order       save an order (a copy; WhatsApp stays the main channel)
+//   POST /api/public?r=order       place an order
+//   POST /api/public?r=track       find orders by phone number (view only)
 //   POST /api/public?r=message     save a contact message
 import { q } from './_lib/db.js'
 import { handle, send, jsonBody, str, int, HttpError } from './_lib/http.js'
@@ -14,6 +15,17 @@ async function getSettings() {
     whatsapp: m.whatsapp || '8801704040370',
     acceptingOrders: m.accepting_orders !== 'false',
   }
+}
+
+// Very small per-instance limiter for order look-ups (slows down number guessing)
+const hits = new Map()
+function tooMany(ip) {
+  const now = Date.now()
+  if (hits.size > 2000) hits.clear()
+  const list = (hits.get(ip) || []).filter((t) => now - t < 10 * 60 * 1000)
+  list.push(now)
+  hits.set(ip, list)
+  return list.length > 20
 }
 
 export default handle(async (req, res) => {
@@ -59,7 +71,8 @@ export default handle(async (req, res) => {
     const type = b.type === 'pickup' ? 'pickup' : 'delivery'
     const name = str(b.name, 120)
     const phone = str(b.phone, 30)
-    if (!name || phone.length < 5) throw new HttpError(400, 'Name and phone are required')
+    const digits = phone.replace(/\D/g, '')
+    if (!name || digits.length < 10) throw new HttpError(400, 'Name and a valid phone number are required')
     if (!Array.isArray(b.items) || b.items.length < 1 || b.items.length > 50) throw new HttpError(400, 'Invalid items')
     const items = b.items.map((l) => ({
       name: str(l.name, 120),
@@ -69,17 +82,33 @@ export default handle(async (req, res) => {
     }))
     const id = /^BL-[A-Z0-9]{3,10}$/.test(b.id) ? b.id : `BL-${Date.now().toString(36).toUpperCase().slice(-6)}`
     await q(
-      `insert into orders (id, status, type, name, phone, address, note, items, subtotal, fee, total)
-       values ($1,'new',$2,$3,$4,$5,$6,$7::jsonb,$8,$9,$10) on conflict (id) do nothing`,
+      `insert into orders (id, status, type, name, phone, phone_norm, address, note, items, subtotal, fee, total)
+       values ($1,'new',$2,$3,$4,$11,$5,$6,$7::jsonb,$8,$9,$10) on conflict (id) do nothing`,
       [
         id, type, name, phone,
         type === 'delivery' ? str(b.address, 500) : '',
         str(b.note, 500),
         JSON.stringify(items),
         int(b.subtotal, 0, 10000000), int(b.fee, 0, 100000), int(b.total, 0, 10000000),
+        digits.slice(-10),
       ]
     )
     return send(res, 201, { ok: true, id })
+  }
+
+  // Customer look-up: orders placed with this phone number. View only: no address, note or
+  // phone is returned, and only the first name.
+  if (req.method === 'POST' && r === 'track') {
+    const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown'
+    if (tooMany(ip)) throw new HttpError(429, 'Too many searches. Please try again in a few minutes.')
+    const digits = String(jsonBody(req).phone ?? '').replace(/\D/g, '')
+    if (digits.length < 10) throw new HttpError(400, 'Enter a valid mobile number')
+    const rows = await q(
+      `select id, created_at, status, type, name, items, subtotal, fee, total
+       from orders where phone_norm = $1 order by created_at desc limit 10`,
+      [digits.slice(-10)]
+    )
+    return send(res, 200, { orders: rows.map((o) => ({ ...o, name: String(o.name).split(' ')[0] })) }, { 'Cache-Control': 'no-store' })
   }
 
   if (req.method === 'POST' && r === 'message') {

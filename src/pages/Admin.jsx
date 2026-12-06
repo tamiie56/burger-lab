@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { signIn, signOut, getSessionEmail, admin } from '../lib/backend.js'
 import '../admin/admin.css'
 import Dashboard from '../admin/Dashboard.jsx'
@@ -14,6 +14,23 @@ const TABS = [
   ['messages', 'Messages'],
   ['settings', 'Settings'],
 ]
+
+// Short beep when a new order arrives (the browser allows it after you have clicked in the page)
+function beep() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext
+    const c = new AC()
+    const o = c.createOscillator()
+    const g = c.createGain()
+    o.connect(g)
+    g.connect(c.destination)
+    o.frequency.value = 880
+    g.gain.setValueAtTime(0.2, c.currentTime)
+    o.start()
+    o.stop(c.currentTime + 0.5)
+    setTimeout(() => c.close(), 800)
+  } catch { /* ignore */ }
+}
 
 function Login({ onDone }) {
   const [email, setEmail] = useState('')
@@ -52,6 +69,8 @@ export default function Admin() {
   const [email, setEmail] = useState(getSessionEmail())
   const [ok, setOk] = useState(null) // null = checking, true = admin, false = not an admin
   const [tab, setTab] = useState('orders')
+  const [fresh, setFresh] = useState(0) // new orders waiting
+  const prevFresh = useRef(null)
 
   useEffect(() => {
     document.title = 'Admin | Burger Lab'
@@ -80,6 +99,28 @@ export default function Admin() {
     return () => window.removeEventListener('bl-auth-expired', out)
   }, [])
 
+  // Watch for new orders on every tab: beep, badge on the Orders tab and in the page title
+  useEffect(() => {
+    if (ok !== true) return
+    let alive = true
+    const tick = () =>
+      admin('stats')
+        .then((st) => {
+          if (!alive) return
+          if (prevFresh.current !== null && st.new_orders > prevFresh.current) beep()
+          prevFresh.current = st.new_orders
+          setFresh(st.new_orders)
+        })
+        .catch(() => {})
+    tick()
+    const t = setInterval(tick, 20000)
+    return () => { alive = false; clearInterval(t) }
+  }, [ok])
+
+  useEffect(() => {
+    document.title = fresh ? `(${fresh}) New order | Burger Lab admin` : 'Admin | Burger Lab'
+  }, [fresh])
+
   const logout = () => { signOut(); setEmail(null); setOk(null) }
 
   if (!email) return <Login onDone={setEmail} />
@@ -102,7 +143,7 @@ export default function Admin() {
         <strong className="adm-brand">Burger Lab <span>admin</span></strong>
         <nav className="adm-tabs">
           {TABS.map(([id, label]) => (
-            <button key={id} className={tab === id ? 'is-active' : ''} onClick={() => setTab(id)}>{label}</button>
+            <button key={id} className={tab === id ? 'is-active' : ''} onClick={() => setTab(id)}>{label}{id === 'orders' && fresh ? ` (${fresh})` : ''}</button>
           ))}
         </nav>
         <div className="adm-top__right">

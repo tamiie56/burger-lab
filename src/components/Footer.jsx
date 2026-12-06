@@ -120,6 +120,7 @@ export default function Footer() {
           <ul className="footer__links">
             <li><Link to="/menu">Menu</Link></li>
             <li><Link to="/about">About</Link></li>
+            <li><Link to="/track">Track order</Link></li>
             <li><Link to="/contact">Contact</Link></li>
             <li><a href={info.facebook} target="_blank" rel="noreferrer">Facebook</a></li>
           </ul>

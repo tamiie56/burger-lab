@@ -12,6 +12,7 @@ import MenuPage from './pages/MenuPage.jsx'
 import About from './pages/About.jsx'
 import Contact from './pages/Contact.jsx'
 import Checkout from './pages/Checkout.jsx'
+import Track from './pages/Track.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 // Admin panel is loaded only when /admin is opened, so it never slows down the public site
@@ -23,6 +24,7 @@ const routes = {
   '/about': About,
   '/contact': Contact,
   '/checkout': Checkout,
+  '/track': Track,
 }
 
 export default function App() {

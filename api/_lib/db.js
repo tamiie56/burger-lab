@@ -34,6 +34,10 @@ const SCHEMA = [
     note text not null default '', items jsonb not null,
     subtotal int not null, fee int not null default 0, total int not null)`,
   `create index if not exists orders_created_idx on orders (created_at desc)`,
+  // last 10 digits of the phone number, used so customers can find their orders by number
+  `alter table orders add column if not exists phone_norm text`,
+  `create index if not exists orders_phone_idx on orders (phone_norm)`,
+  `update orders set phone_norm = right(regexp_replace(phone, '\\D', '', 'g'), 10) where phone_norm is null`,
   `create table if not exists messages (
     id bigserial primary key, created_at timestamptz not null default now(),
     name text not null, phone text not null default '', message text not null,
