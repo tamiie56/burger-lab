@@ -59,12 +59,10 @@ export default function Checkout() {
       setSubmitError(`${error.message || 'Could not send your order'}. Please try again or call ${info.phone}.`)
       return
     }
-    try { localStorage.setItem('bl-last-phone', form.phone) } catch { /* ignore */ }
     setSending(false)
     setPlaced(order)
     clear()
     window.scrollTo({ top: 0 })
-    downloadReceipt(receiptOf(order)).catch(() => {}) // receipt PDF; the button below works too
   }
 
   if (placed) {
@@ -77,7 +75,7 @@ export default function Checkout() {
           <h2 className="h2">Thanks, {placed.name.split(' ')[0]}!</h2>
           <p className="lead">
             Your order <strong>{placed.id}</strong> ({taka(placed.total)}) has been received.
-            We'll start on it right away. Your receipt was downloaded as a PDF.
+            We'll start on it right away. You can download your receipt below.
           </p>
           <p className="muted small">
             You can see your order any time with your phone number on the Track page.

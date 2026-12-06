@@ -42,12 +42,8 @@ export default function Track() {
 
   useEffect(() => {
     document.title = 'Track your order | Burger Lab'
-    let last = ''
-    try { last = localStorage.getItem('bl-last-phone') || '' } catch { /* ignore */ }
-    if (last) {
-      setPhone(last)
-      search(last)
-    }
+    // older versions remembered the last phone number on this device; do not keep it
+    try { localStorage.removeItem('bl-last-phone') } catch { /* ignore */ }
   }, [])
 
   const submit = (e) => {
