@@ -301,8 +301,8 @@ body:has(.a-root[data-theme='light']) { background: #f4f0eb; }
 .a-tabs button.is-active { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
 
 /* ---------- orders board ---------- */
-.a-board { display: grid; grid-template-columns: repeat(5, minmax(262px, 1fr)); gap: 14px; overflow-x: auto; padding-bottom: 10px; align-items: start; scroll-snap-type: x proximity; }
-.a-col { background: var(--surface2); border: 1px solid var(--line); border-radius: 18px; padding: 12px; scroll-snap-align: start; --c: var(--gray); }
+.a-board { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+.a-col { background: var(--surface2); border: 1px solid var(--line); border-radius: 18px; padding: 12px; --c: var(--gray); }
 .a-col--new { --c: var(--warn); }
 .a-col--confirmed { --c: var(--info); }
 .a-col--preparing { --c: var(--violet); }
@@ -311,8 +311,8 @@ body:has(.a-root[data-theme='light']) { background: #f4f0eb; }
 .a-col header span { display: inline-flex; align-items: center; gap: 10px; }
 .a-col header i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
 .a-col header em { font-style: normal; min-width: 26px; height: 26px; padding: 0 8px; display: grid; place-items: center; border-radius: 999px; background: var(--surface3); font-size: 13px; color: var(--muted); }
-.a-col__body { display: grid; gap: 10px; }
-.a-col__empty { padding: 26px 10px; text-align: center; color: var(--faint); font-size: 14px; border: 1px dashed var(--line2); border-radius: 14px; }
+.a-col__body { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.a-col__empty { grid-column: 1 / -1; padding: 16px 10px; text-align: center; color: var(--faint); font-size: 14px; border: 1px dashed var(--line2); border-radius: 14px; }
 .a-ocard { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; gap: 12px; cursor: pointer; transition: border-color 0.15s, transform 0.15s; }
 .a-ocard:hover { border-color: var(--line2); transform: translateY(-2px); }
 .a-ocard.is-new { box-shadow: inset 3px 0 0 var(--warn); }
