@@ -28,6 +28,26 @@ const actions = {
     return { ...o, unread: m.n, items: i.n }
   },
 
+  // Everything the dashboard needs in one call
+  dashboard: async () => {
+    const today = "date_trunc('day', now() at time zone 'Asia/Dhaka')"
+    const [daily, top, recent, [o], [m], [i]] = await Promise.all([
+      q(`select to_char(d, 'YYYY-MM-DD') as day, count(o.id)::int as orders, coalesce(sum(o.total), 0)::int as sales
+         from generate_series(${today} - interval '6 days', ${today}, interval '1 day') d
+         left join orders o on o.status <> 'cancelled' and date_trunc('day', o.created_at at time zone 'Asia/Dhaka') = d
+         group by d order by d`),
+      q(`select l->>'name' as name, sum((l->>'qty')::int)::int as qty
+         from orders, jsonb_array_elements(items) l
+         where status <> 'cancelled' and created_at >= now() - interval '30 days'
+         group by 1 order by 2 desc limit 5`),
+      q('select id, created_at, status, type, name, total from orders order by created_at desc limit 6'),
+      q(`select count(*) filter (where status = 'new')::int as new_orders from orders`),
+      q('select count(*)::int as n from messages where not is_read'),
+      q('select count(*)::int as n from menu_items'),
+    ])
+    return { daily, top, recent, new_orders: o.new_orders, unread: m.n, items: i.n }
+  },
+
   'orders.list': () => q('select * from orders order by created_at desc limit 200'),
   'orders.status': async (b) => {
     if (!STATUSES.includes(b.status)) throw new HttpError(400, 'Invalid status')
