@@ -116,7 +116,13 @@ export default handle(async (req, res) => {
     const name = str(b.name, 120)
     const message = str(b.message, 2000)
     if (!name || !message) throw new HttpError(400, 'Name and message are required')
-    await q('insert into messages (name, phone, message) values ($1,$2,$3)', [name, str(b.phone, 30), message])
+    const phone = str(b.phone, 30)
+    // Ignore an identical message sent in the last 60 seconds (double click / retry)
+    const [dup] = await q(
+      `select 1 as ok from messages where name = $1 and phone = $2 and message = $3 and created_at > now() - interval '60 seconds' limit 1`,
+      [name, phone, message]
+    )
+    if (!dup) await q('insert into messages (name, phone, message) values ($1,$2,$3)', [name, phone, message])
     return send(res, 201, { ok: true })
   }
 

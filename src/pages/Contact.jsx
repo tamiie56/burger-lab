@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Location from '../components/Location.jsx'
 import PageHero from '../components/PageHero.jsx'
 import { info, photos } from '../data/info.js'
@@ -10,6 +10,7 @@ export default function Contact() {
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle') // idle | sending | sent
   const [failed, setFailed] = useState('')
+  const busy = useRef(false)
 
   useEffect(() => {
     document.title = 'Contact | Burger Lab'
@@ -19,13 +20,14 @@ export default function Contact() {
 
   const submit = async (e) => {
     e.preventDefault()
-    if (status === 'sending') return
+    if (busy.current) return
     const err = {}
     if (!form.name.trim()) err.name = 'Please enter your name'
     if (!form.message.trim()) err.message = 'Please write a message'
     setErrors(err)
     setFailed('')
     if (Object.keys(err).length) return
+    busy.current = true
     setStatus('sending')
     try {
       await saveMessage(form)
@@ -34,6 +36,8 @@ export default function Contact() {
     } catch (ex) {
       setStatus('idle')
       setFailed(ex.message || 'Could not send your message. Please try again or call us.')
+    } finally {
+      busy.current = false
     }
   }
 
