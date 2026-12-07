@@ -28,11 +28,6 @@ export async function placeOrder(order) {
 // Orders placed with a phone number (view only)
 export const trackOrders = (phone) => publicPost('track', { phone })
 
-// Contact messages never block the WhatsApp hand-off
-export async function saveMessage(m) {
-  try {
-    await publicPost('message', { name: m.name, phone: m.phone, message: m.message })
-  } catch (e) {
-    console.warn('Message was not saved to the database', e)
-  }
-}
+// Contact form: saved straight to the admin panel inbox (throws on failure)
+export const saveMessage = (m) =>
+  publicPost('message', { name: m.name, phone: m.phone, message: m.message })

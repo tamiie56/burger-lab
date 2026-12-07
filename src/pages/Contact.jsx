@@ -2,14 +2,14 @@ import { useEffect, useState } from 'react'
 import Location from '../components/Location.jsx'
 import PageHero from '../components/PageHero.jsx'
 import { info, photos } from '../data/info.js'
-import { useSettings } from '../hooks/useSettings.js'
 import { saveMessage } from '../lib/api.js'
 import { FacebookIcon, PhoneIcon, PinIcon } from '../components/Icons.jsx'
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', phone: '', message: '' })
   const [errors, setErrors] = useState({})
-  const settings = useSettings()
+  const [status, setStatus] = useState('idle') // idle | sending | sent
+  const [failed, setFailed] = useState('')
 
   useEffect(() => {
     document.title = 'Contact | Burger Lab'
@@ -17,16 +17,24 @@ export default function Contact() {
 
   const update = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault()
+    if (status === 'sending') return
     const err = {}
     if (!form.name.trim()) err.name = 'Please enter your name'
     if (!form.message.trim()) err.message = 'Please write a message'
     setErrors(err)
+    setFailed('')
     if (Object.keys(err).length) return
-    const text = `Hi Burger Lab, I'm ${form.name}${form.phone ? ` (${form.phone})` : ''}.\n\n${form.message}`
-    window.open(`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(text)}`, '_blank')
-    saveMessage(form) // also keep a copy in the admin panel
+    setStatus('sending')
+    try {
+      await saveMessage(form)
+      setForm({ name: '', phone: '', message: '' })
+      setStatus('sent')
+    } catch (ex) {
+      setStatus('idle')
+      setFailed(ex.message || 'Could not send your message. Please try again or call us.')
+    }
   }
 
   return (
@@ -49,6 +57,13 @@ export default function Contact() {
             </a>
           </div>
 
+          {status === 'sent' ? (
+            <div className="form card" role="status">
+              <h2>Message sent</h2>
+              <p>Thanks for reaching out. We have received your message and will get back to you soon.</p>
+              <button type="button" className="btn btn--char btn--block btn--lg" onClick={() => setStatus('idle')}>Send another message</button>
+            </div>
+          ) : (
           <form className="form card" onSubmit={submit} noValidate>
             <h2>Send a message</h2>
             <div className="field">
@@ -65,8 +80,12 @@ export default function Contact() {
               <textarea id="c-msg" name="message" rows="5" value={form.message} onChange={update} />
               {errors.message && <span className="error">{errors.message}</span>}
             </div>
-            <button className="btn btn--char btn--block btn--lg">Send via WhatsApp</button>
+            {failed && <p className="error" role="alert">{failed}</p>}
+            <button className="btn btn--char btn--block btn--lg" disabled={status === 'sending'}>
+              {status === 'sending' ? 'Sending…' : 'Send message'}
+            </button>
           </form>
+          )}
         </div>
       </section>
 
